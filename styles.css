@@ -602,3 +602,30 @@ main.shell>.card,main.shell>section.card,main.shell>.grid,main.shell>form.card,m
 @media(max-width:640px){.page-intro.band{padding:14px 16px;border-radius:20px}.page-intro.band h1{font-size:28px}h1.with-ico .page-ico{width:44px;height:44px;border-radius:14px}.related{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.related button{flex:none}.foot-grid{grid-template-columns:1fr 1fr;gap:16px}.road-card{grid-template-columns:48px minmax(0,1fr)}.road-card .es-ico{width:48px;height:48px}}
 }
 @media print{.page-intro.band,.crumb,.related{display:none!important}}
+
+/* Mue Pordee brand and everyday navigation */
+.mp-hero{display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:clamp(1rem,4vw,4rem);padding:clamp(1.4rem,5vw,4rem);background:#eef6e9;color:#143e34;border:1px solid #c8dcc7;border-radius:1.5rem}
+.mp-hero h1{font-size:clamp(2.35rem,6vw,4.25rem);line-height:1.16;margin:.25em 0}
+.mp-hero p,.mp-next p{font-size:1.125rem;line-height:1.7}
+.mp-hero .mp-origin{font-weight:700;color:#345c4a}
+.mp-hero figure{margin:0;display:grid;justify-items:center;text-align:center;gap:.5rem}
+.mp-hero img{display:block;width:min(100%,310px);aspect-ratio:1;object-fit:cover;border-radius:1.4rem}
+.mp-hero figcaption{font-size:1rem}
+.mp-next,.mp-collection{margin-block:1.75rem}
+.mp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:1rem}
+.mp-grid .card,.mp-bmi,.mp-gate{padding:clamp(1rem,3vw,1.75rem);font-size:1.125rem;line-height:1.55}
+.mp-bmi,.mp-gate{max-width:44rem}
+.mp-bmi .field{display:block;margin-bottom:1rem}
+.mp-bmi input{display:block;min-height:48px;width:100%}
+.mp-collection ul{columns:2;line-height:1.8}
+.mp-collection small{display:inline-block}
+.mp-foot-links{display:flex;flex-wrap:wrap;gap:1rem}
+header nav .nav,.mp-hero button,.mp-grid button,.mp-grid a.secondary,.mp-gate button,.mp-bmi button,.menu-body button,.mp-foot-links button{min-height:48px}
+header nav .nav{font-size:clamp(.78rem,1.5vw,1rem);font-weight:700}
+:focus-visible{outline:3px solid #315e4c;outline-offset:3px}
+@media(max-width:650px){
+ .mp-hero{grid-template-columns:1fr}
+ .mp-hero img{width:min(65vw,230px)}
+ .mp-collection ul{columns:1}
+ header nav .nav{padding-inline:.25rem;white-space:normal}
+}
