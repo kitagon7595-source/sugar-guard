@@ -648,3 +648,9 @@ header nav .nav{font-size:clamp(.78rem,1.5vw,1rem);font-weight:700}
  .mp-promo .scene{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);padding:36px 18px 64px;gap:12px}
  .mp-promo .mp-ad-image{height:100%;max-height:165px}
 }
+
+.mp-hero{background:linear-gradient(112deg,#eef6e9 38%,#f1e7d5);gap:clamp(1.25rem,4vw,3rem)}
+.mp-hero figure{width:100%;max-width:295px;justify-self:center;gap:.65rem}
+.mp-hero figure img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;border-radius:1.15rem;box-shadow:none}
+.mp-hero figcaption{line-height:1.4;text-wrap:balance}
+@media(max-width:650px){.mp-hero{gap:1.2rem}.mp-hero figure{max-width:215px}}
