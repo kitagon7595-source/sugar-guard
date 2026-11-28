@@ -1,0 +1,28 @@
+{
+  "name": "มื้อพอดี (Mue-PorDee)",
+  "short_name": "มื้อพอดี",
+  "description": "กินดี เริ่มจากมื้อที่เราชอบ แอปดูแลโภชนาการสำหรับผู้ป่วยเบาหวานและคนรักสุขภาพ กับน้องพอดี by SUN Fuel Kitchen",
+  "id": "./",
+  "start_url": "./?source=app",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "orientation": "any",
+  "background_color": "#0D4448",
+  "theme_color": "#0A7F84",
+  "lang": "th",
+  "dir": "ltr",
+  "categories": ["health", "food", "lifestyle", "medical"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "เช็กสุขภาพ BMI", "short_name": "เช็กสุขภาพ", "url": "./#bmi", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "เมนู Sugar Guard", "short_name": "เมนู", "url": "./#favorites", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "บันทึกน้ำตาล", "short_name": "น้ำตาล", "url": "./#glucose", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "ปรึกษานักกำหนดอาหาร", "short_name": "ปรึกษา", "url": "./#chat", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]}
+  ]
+}

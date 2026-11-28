@@ -908,3 +908,26 @@ body.gate-on main{padding-top:24px}
 .toast{width:max-content}
 .gate-form .conds,.gate-form label:has(textarea),.gate-form label:has(select[name=plan]){display:none}
 .gate-side .pd-say{margin:14px 0}
+/* ===== install / PWA ===== */
+.install-btn{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 14px;border-radius:99px;border:0;background:#FFDC4B;color:#0D4448;font:700 15px Prompt,sans-serif;cursor:pointer;box-shadow:0 6px 14px -8px rgba(0,0,0,.4);white-space:nowrap}
+.install-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.install-btn[hidden]{display:none}
+@media (max-width:760px){.install-btn span{display:none}.install-btn{padding:0 11px}}
+.install-card{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:center;margin:26px 0;background:linear-gradient(135deg,#0A7F84,#0D4448);color:#FFF7D5;border:0}
+.install-card h2{color:#fff;margin:4px 0 8px}.install-card p{color:#E6F4F1}.install-card .kicker{color:#FFDC4B}.install-card .sub{color:#FFDC4B;font-weight:600}
+.install-card .pd-fig{display:grid;place-items:end center;height:220px;border-radius:24px;background:radial-gradient(circle at 50% 75%,#FFF7D5,#CFE5E3)}
+.install-card .pd-cut{max-height:210px;width:auto}
+.ic-row{display:flex;align-items:center;gap:14px;margin:12px 0;padding:10px 14px;border-radius:20px;background:rgba(255,255,255,.1);width:max-content;max-width:100%}
+.ic-icon{width:72px;height:72px;border-radius:18px;box-shadow:0 8px 18px -8px rgba(0,0,0,.6)}
+.ic-name{display:block;font:700 20px Prompt,sans-serif;color:#fff}.ic-row small{color:#CFE5E3}
+.install-card .primary{background:#FFDC4B;color:#0D4448}
+@media (max-width:700px){.install-card{grid-template-columns:1fr;text-align:left}.install-card .pd-fig{height:170px}.install-card .pd-cut{max-height:160px}}
+.install-sheet{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:16px;background:rgba(7,38,40,.55);backdrop-filter:blur(3px);animation:spFade .25s both}
+.is-card{position:relative;width:min(560px,100%);max-height:90vh;overflow:auto;padding:22px;border-radius:26px;background:#FFFBEE;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);animation:pdPop .35s both}
+.is-close{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:0;background:#F1E6C9;font-size:18px;cursor:pointer}
+.is-head{display:flex;gap:14px;align-items:center;margin-bottom:8px}.is-head img{border-radius:16px}.is-head h2{margin:0}
+.is-steps{margin:10px 0;padding-left:0;list-style:none;counter-reset:i;display:grid;gap:10px}
+.is-steps li{counter-increment:i;display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:center;padding:12px;border-radius:16px;background:#fff;border:1px solid #E7DCB8;font-size:17px}
+.is-steps li::before{content:counter(i);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#0A7F84;color:#fff;font:700 18px Prompt,sans-serif}
+.is-card [aria-pressed="true"]{background:#24543A;color:#FFF7D5;border-color:#24543A}
+@media (max-width:700px){.install-card{grid-template-columns:minmax(0,1fr)}.ic-row{width:auto}}

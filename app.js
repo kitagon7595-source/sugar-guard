@@ -532,7 +532,7 @@ function memberPage(){
  if(!a)return '<div class="page-intro"><h1>สมาชิกมื้อพอดี</h1><p class="sub">ใช้เมนู สูตร และเครื่องมือได้ฟรี สมัครสมาชิกเมื่อต้องการให้นักกำหนดอาหารดูแลต่อเนื่อง</p></div>'+planCards(null)+authForms();
  const ms=membership(a),q=quotaInfo(a),bk=(a.bookings||[]).filter(b=>b.status==="booked").sort((x,y)=>(x.date+x.time).localeCompare(y.date+y.time));
  const stateTxt={free:"แพ็กเกจทั่วไป",active:"ใช้งานอยู่ · ต่ออายุอัตโนมัติ",ending:"ยกเลิกต่ออายุแล้ว",expired:"หมดอายุ"}[ms.state];
- return '<div class="page-intro"><h1>สวัสดี '+html(a.name)+'</h1><p class="sub">จัดการสมาชิก นัดปรึกษา และข้อมูลสุขภาพของคุณ</p></div>'+(memberMsg?'<p class="notice success pd-note" role="status">'+pdImg("thanks")+'<span>'+memberMsg+'</span></p>':'')+myStats(a)
+ return '<div class="page-intro"><h1>สวัสดี '+html(a.name)+'</h1><p class="sub">จัดการสมาชิก นัดปรึกษา และข้อมูลสุขภาพของคุณ</p></div>'+(memberMsg?'<p class="notice success pd-note" role="status">'+pdImg("thanks")+'<span>'+memberMsg+'</span></p>':'')+myStats(a)+installCard()
  +'<div class="grid member-grid"><section class="member-card"><div class="mc-top"><span class="mc-pd">'+pdImg("thanks")+'</span><div><span class="mc-brand">มื้อพอดี <span lang="en">Member</span></span><strong>'+html(a.name)+'</strong><span class="mc-no">'+html(a.no)+'</span></div></div><div class="mc-plan"><span class="mc-badge">'+ms.plan.name+'</span><span>'+stateTxt+'</span></div>'+(ms.m&&ms.state!=="free"?'<p class="mc-date">'+(ms.state==="ending"?"ใช้สิทธิ์ได้ถึง ":ms.state==="expired"?"หมดอายุเมื่อ ":"ต่ออายุครั้งถัดไป ")+html(thai(ms.m.renew))+' · '+(ms.m.cycle==="yearly"?"รายปี":"รายเดือน")+'</p>':'')+'</section>'
  +'<section class="card"><h2>สิทธิ์ปรึกษาเดือนนี้</h2>'+(ms.plan.quota?'<p class="quota-num"><b>'+q.left+'</b> / '+q.quota+' ครั้ง</p><div class="ecal-prog"><i style="width:'+(q.used/q.quota*100)+'%"></i></div>':'<p class="sub">แพ็กเกจทั่วไปยังไม่มีสิทธิ์ปรึกษา</p>')+(q.singles?'<p>มีสิทธิ์ปรึกษารายครั้งเหลือ '+q.singles+' ครั้ง</p>':'')+'<div class="actions">'+(canConsult(a)?goBtn("นัดปรึกษา","chat","primary"):btn("ซื้อปรึกษารายครั้ง "+baht(SINGLE_CONSULT),'data-buy-single','primary'))+'</div>'+(bk.length?'<h3>นัดหมายที่จะถึง</h3>'+bk.map(b=>'<article class="record"><strong>'+html(thai(b.date))+' · '+html(b.time)+' น.</strong><p>'+(b.type==="video"?"วิดีโอคอล":"แชท")+' กับนักกำหนดอาหาร'+(b.single?' · สิทธิ์รายครั้ง':'')+'</p>'+btn("ยกเลิกนัด",'data-cancel-booking="'+html(b.id)+'"')+'</article>').join(""):'')+'</section></div>'+cgmCard(a)
  +'<section class="card"><h2>'+(ms.state==="free"||ms.state==="expired"?"อัปเกรดเพื่อรับการดูแล":"เปลี่ยนแพ็กเกจ")+'</h2>'+planCards(ms.state==="free"||ms.state==="expired"?"free":ms.plan.id)+(ms.m&&ms.state!=="free"&&ms.state!=="expired"?'<div class="actions">'+(ms.state==="active"?btn("ยกเลิกการต่ออายุ",'data-action="cancel-renew"'):btn("เปิดต่ออายุอัตโนมัติ",'data-action="resume-renew"',"primary"))+'</div>':'')+'</section>'
@@ -864,7 +864,7 @@ function storyHome(){
  +[["serving","1","จุดเริ่มต้นที่ครัว SUN Fuel","ทีมเชฟ SUN Fuel Kitchen ทำอาหารสุขภาพทุกวัน และได้ยินคำถามเดิมซ้ำ ๆ จากแขกที่เป็นเบาหวาน “กินอะไรได้บ้าง แล้วกินได้แค่ไหน”"],["thinking","2","จากครัวสู่เทคโนโลยี","เราชวนนักกำหนดอาหารและแพทย์มาชั่ง ตวง วัดทุกสูตร แล้วแตกหน่อเป็นธุรกิจเทคโนโลยี ให้ความรู้ในครัวไปอยู่ในมือถือของทุกบ้าน"],["welcome","3","น้องพอดี เพื่อนคู่มื้อ","เชฟตัวน้อยใส่ผ้ากันเปื้อน Sugar Guard พาคุณเช็กสุขภาพ เลือกเมนู และคุยกับผู้เชี่ยวชาญ โดยไม่ต้องอดของที่ชอบ"]].map(([k,n,t,d])=>'<article class="chapter"><span class="pd-fig">'+pdImg(k)+'</span><span class="ch-no">บทที่ '+n+'</span><h3>'+t+'</h3><p>'+d+'</p></article>').join("")+'</div></section>'
  +'<section class="story sg-home"><div class="sh"><h2>เมนู Sugar Guard <span class="thi">สำหรับผู้ป่วยเบาหวาน</span></h2>'+goBtn("ดูทั้งหมด","favorites","link")+'</div><p class="sub">คาร์บต่อจานไม่เกิน 45 กรัม ไม่เติมน้ำตาล ผักครึ่งจาน ออกแบบโดยเชฟ SUN Fuel ร่วมกับนักกำหนดอาหาร</p>'+menuCards(["sg-kaprao","sg-fish","sg-somtam"])+'</section>'
  +'<section class="story"><h2>เริ่มง่าย ๆ 3 ขั้น</h2><ol class="steps3"><li><b>เช็กสุขภาพฟรี</b><span>ดูค่า BMI ได้ทันที ไม่ต้องสมัคร</span></li><li><b>สมัครสมาชิกฟรี</b><span>บันทึกผล ดูเมนูพร้อมราคา และประเมินความเสี่ยงเบาหวาน</span></li><li><b>ให้ผู้เชี่ยวชาญดูแล</b><span>สมาชิกรายเดือนปรึกษานักกำหนดอาหารได้ต่อเนื่อง</span></li></ol>'+(a?'':'<div class="actions big">'+btn("สมัครสมาชิกฟรี",'data-auth-go="signup"',"primary")+goBtn("ดูแพ็กเกจ","member")+'</div>')+'</section>'
- +bigTiles()
+ +bigTiles()+installCard()
  +'<section class="card pd-cross"><span class="pd-fig">'+pdImg("app")+'</span><div><p class="kicker">น่าเชื่อถือ</p><h2>ดูแลโดยนักกำหนดอาหาร แพทย์ และเชฟ</h2><p>ทุกคำแนะนำผ่านผู้เชี่ยวชาญ และมีเครือข่ายคลินิก โรงพยาบาล ร้านขายยาพันธมิตร</p>'+goBtn("ดูทีมผู้เชี่ยวชาญ","experts","primary")+'</div></section>'
  +obesitySection()+promoReel()+meetPordee()
  +'<section class="card contact-strip"><div><h2>ติดต่อเราได้ทุกช่องทาง</h2><p class="sub">LINE @muepordee · Facebook · Instagram · TikTok · YouTube · โทรศัพท์</p></div>'+goBtn("ช่องทางติดต่อ","contact","primary")+'</section>';
@@ -892,7 +892,7 @@ function myStats(a){
 }
 function loginGate(){
  if(me())return storyHome();
- return '<section class="gate-wrap"><div class="gate-side"><p class="kicker">ยินดีต้อนรับสู่มื้อพอดี</p><h1>เข้าสู่ระบบ<br>เพื่อบันทึกสถิติสุขภาพ</h1>'+pdSay("app","สมัครฟรีครับ ระบบจะเก็บ BMI มื้ออาหาร ค่าน้ำตาล และผลประเมินของคุณไว้ดูย้อนหลัง")+'<ul class="lock-perks"><li>บันทึกและดูแนวโน้มสุขภาพของตัวเอง</li><li>ดูเมนู Sugar Guard พร้อมราคาและโภชนาการ</li><li>ประเมินความเสี่ยงเบาหวาน</li><li>ข้อมูลแยกตามบัญชี ใช้ร่วมเครื่องกับคนในบ้านได้</li></ul></div><div class="gate-form">'+authForms()+'<button type="button" class="gate-later" data-page="home">ดูหน้าแรกก่อน ยังไม่เข้าสู่ระบบ ›</button></div></section>';
+ return '<section class="gate-wrap"><div class="gate-side"><p class="kicker">ยินดีต้อนรับสู่มื้อพอดี</p><h1>เข้าสู่ระบบ<br>เพื่อบันทึกสถิติสุขภาพ</h1>'+pdSay("app","สมัครฟรีครับ ระบบจะเก็บ BMI มื้ออาหาร ค่าน้ำตาล และผลประเมินของคุณไว้ดูย้อนหลัง")+'<ul class="lock-perks"><li>บันทึกและดูแนวโน้มสุขภาพของตัวเอง</li><li>ดูเมนู Sugar Guard พร้อมราคาและโภชนาการ</li><li>ประเมินความเสี่ยงเบาหวาน</li><li>ข้อมูลแยกตามบัญชี ใช้ร่วมเครื่องกับคนในบ้านได้</li></ul></div><div class="gate-form">'+authForms()+'<button type="button" class="gate-later" data-page="home">ดูหน้าแรกก่อน ยังไม่เข้าสู่ระบบ ›</button>'+(isStandalone()?'':'<button type="button" class="gate-later" data-install>⬇ ติดตั้งแอปลงหน้าจอ</button>')+'</div></section>';
 }
 function maybeGate(){
  let seen=false;try{seen=sessionStorage.getItem("mp-gate")==="1";sessionStorage.setItem("mp-gate","1");}catch{}
@@ -901,6 +901,41 @@ function maybeGate(){
  chosenPlan="free";authTab="signup";go("login");
 }
 function flash(){let m="";try{m=sessionStorage.getItem("mp-flash")||"";sessionStorage.removeItem("mp-flash");}catch{}if(!m)return;const t=document.createElement("div");t.className="toast";t.setAttribute("role","status");t.innerHTML='<img src="'+PD+'thanks.webp" alt=""><span>'+html(m)+'</span>';document.body.append(t);setTimeout(()=>t.classList.add("bye"),4200);setTimeout(()=>t.remove(),4800);}
+/* ---------- install app (PWA) ---------- */
+let installEvt=null;
+const isStandalone=()=>matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: window-controls-overlay)").matches||navigator.standalone===true;
+const platform=()=>{const u=navigator.userAgent;if(/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))return "ios";if(/Android/.test(u))return "android";if(/Windows/.test(u))return "windows";if(/Macintosh/.test(u))return "mac";return "other";};
+function syncInstallUI(){const b=document.getElementById("install-btn");if(b)b.hidden=isStandalone();document.querySelectorAll("[data-install-state]").forEach(el=>{el.textContent=isStandalone()?"ติดตั้งแล้ว ✓ เปิดจากไอคอนบนหน้าจอได้เลย":"";});}
+function installCard(){
+ if(isStandalone())return "";
+ return '<section class="card install-card"><span class="pd-fig">'+pdImg("app")+'</span><div class="ic-body"><p class="kicker">ดาวน์โหลดฟรี</p><h2>ติดตั้งแอปมื้อพอดี ลงหน้าจอ</h2><p>เปิดได้จากไอคอนน้องพอดีเหมือนแอปทั่วไป ทั้ง <b>iPhone</b> <b>Android</b> และ <b>Windows</b> ไม่ต้องผ่าน App Store</p><div class="ic-row"><img class="ic-icon" src="icons/icon-192.png" alt="ไอคอนแอปมื้อพอดี" width="72" height="72"><div><b class="ic-name">มื้อพอดี</b><small>Mue-PorDee by SUN Fuel · สุขภาพและอาหาร</small></div></div><div class="actions big">'+btn("⬇ ติดตั้งแอป",'data-install',"primary")+'</div><p class="sub" data-install-state></p></div></section>';
+}
+function installSheet(){
+ const p=platform();
+ const steps={
+  ios:["เปิดหน้านี้ด้วย Safari","แตะปุ่ม แชร์ (สี่เหลี่ยมมีลูกศรชี้ขึ้น) ด้านล่างจอ","เลื่อนลงแล้วแตะ “เพิ่มไปยังหน้าจอโฮม”","แตะ “เพิ่ม” ไอคอนน้องพอดีจะอยู่บนหน้าจอ"],
+  android:["เปิดหน้านี้ด้วย Chrome","แตะเมนู ⋮ มุมขวาบน","แตะ “ติดตั้งแอป” หรือ “เพิ่มลงในหน้าจอหลัก”","แตะ “ติดตั้ง” แล้วเปิดจากไอคอนน้องพอดี"],
+  windows:["เปิดหน้านี้ด้วย Microsoft Edge หรือ Google Chrome","คลิกไอคอนติดตั้ง (จอมีลูกศร) ที่ท้ายแถบที่อยู่เว็บ หรือเมนู ⋯ → แอป → ติดตั้งเว็บไซต์นี้เป็นแอป","คลิก “ติดตั้ง”","แอปมื้อพอดีจะอยู่ในเมนู Start และปักไว้ที่ Taskbar ได้"],
+  mac:["เปิดหน้านี้ด้วย Chrome หรือ Edge (Safari: เมนู ไฟล์ → เพิ่มไปยัง Dock)","คลิกไอคอนติดตั้งท้ายแถบที่อยู่เว็บ","คลิก “ติดตั้ง”","เปิดแอปมื้อพอดีได้จาก Launchpad"],
+  other:["เปิดหน้านี้ด้วย Chrome หรือ Edge","เปิดเมนูของเบราว์เซอร์","เลือก “ติดตั้งแอป”","เปิดจากไอคอนน้องพอดี"]};
+ const tabs=[["ios","iPhone / iPad"],["android","Android"],["windows","Windows"],["mac","Mac"]];
+ let el=document.getElementById("install-sheet");if(el)el.remove();
+ el=document.createElement("div");el.id="install-sheet";el.className="install-sheet";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-labelledby","is-title");
+ const body=k=>'<ol class="is-steps">'+steps[k].map(s=>'<li>'+s+'</li>').join("")+'</ol>';
+ el.innerHTML='<div class="is-card"><button type="button" class="is-close" data-is-close aria-label="ปิด">✕</button><div class="is-head"><img src="icons/icon-192.png" alt="" width="64" height="64"><div><h2 id="is-title">ติดตั้งแอปมื้อพอดี</h2><p class="sub">ทำตามขั้นตอนสำหรับเครื่องของคุณ</p></div></div><div class="seg-pills" role="tablist">'+tabs.map(([k,l])=>'<button type="button" class="secondary" role="tab" data-is-tab="'+k+'" aria-pressed="'+(k===(p==="other"?"android":p))+'">'+l+'</button>').join("")+'</div><div id="is-body">'+body(p==="other"?"android":p)+'</div>'+pdSay("app","ติดตั้งแล้วเปิดจากไอคอนผมได้เลย สะดวกเหมือนแอปทั่วไปครับ")+'</div>';
+ document.body.append(el);
+ el.addEventListener("click",e=>{const t=e.target.closest("[data-is-tab]");if(t){el.querySelectorAll("[data-is-tab]").forEach(x=>x.setAttribute("aria-pressed",String(x===t)));el.querySelector("#is-body").innerHTML=body(t.dataset.isTab);return;}if(e.target===el||e.target.closest("[data-is-close]")){el.remove();document.getElementById("install-btn")?.focus();}});
+ el.addEventListener("keydown",e=>{if(e.key==="Escape")el.remove();});
+ el.querySelector("[data-is-close]").focus();
+}
+async function doInstall(){
+ if(isStandalone()){status="แอปติดตั้งอยู่แล้ว";return;}
+ if(installEvt){installEvt.prompt();try{const r=await installEvt.userChoice;if(r.outcome==="accepted"){installEvt=null;}}catch{}syncInstallUI();return;}
+ installSheet();
+}
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;syncInstallUI();});
+window.addEventListener("appinstalled",()=>{installEvt=null;syncInstallUI();const t=document.createElement("div");t.className="toast";t.innerHTML='<img src="'+PD+'thanks.webp" alt=""><span>ติดตั้งแอปมื้อพอดีเรียบร้อย ขอบคุณครับ</span>';document.body.append(t);setTimeout(()=>t.remove(),4500);});
+if("serviceWorker" in navigator&&location.protocol!=="file:")window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 buildNav();
 const pages={energy:energyPage,glucose:glucosePage,home:storyHome,profile:memberPage,member:memberPage,checkout:checkoutPage,delivery,bowl,favorites,recipe,log,history,results:resultsPage,chat,report,family,future,settings,bmi:bmiPage,about:aboutPage,shop:shopPage,risk:riskPage,experts:expertsPage,contact:contactPage,login:loginGate};
 function render(){
@@ -978,6 +1013,7 @@ document.addEventListener("click",event=>{
  if(a){const target=document.getElementById(a.getAttribute("href").slice(1));if(target){event.preventDefault();target.scrollIntoView({behavior:"smooth",block:"start"});target.tabIndex=-1;target.focus({preventScroll:true});}return;}
  const b=event.target.closest("button");if(!b)return;
  const d=b.dataset;
+ if(d.install!==undefined){doInstall();return;}
  if(d.scroll){const t=document.getElementById(d.scroll);if(t){t.scrollIntoView({behavior:"smooth",block:"start"});t.querySelector("input")?.focus({preventScroll:true});}return;}
  if(d.copy){navigator.clipboard?.writeText(d.copy).then(()=>{b.textContent="คัดลอกแล้ว ✓";},()=>{b.textContent=d.copy;});return;}
  if(d.pdPoke!==undefined){pdPoke(b);return;}
@@ -1251,7 +1287,7 @@ app.addEventListener("submit",event=>{
 });
 try{const c=JSON.parse(sessionStorage.getItem("mp-checkout")||"null");sessionStorage.removeItem("mp-checkout");if(c&&me())checkoutItem=c;}catch{}
 fromHash();
-render();updateCartBadge();flash();
+render();updateCartBadge();flash();syncInstallUI();
 if(!document.getElementById("splash"))maybeGate();
 
 /* ---------- intro splash ---------- */
