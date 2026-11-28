@@ -1226,3 +1226,15 @@ app.addEventListener("submit",event=>{
 });
 fromHash();
 render();updateCartBadge();
+
+/* ---------- intro splash ---------- */
+(function(){
+ const sp=document.getElementById("splash");if(!sp)return;
+ const done=()=>{if(sp.classList.contains("out"))return;try{sessionStorage.setItem("mp-splash","1");}catch{}sp.classList.add("out");document.documentElement.classList.remove("splash-on");setTimeout(()=>{sp.remove();document.querySelector("#app h1")?.focus?.({preventScroll:true});},950);};
+ document.getElementById("sp-skip")?.addEventListener("click",done);
+ document.getElementById("sp-go")?.addEventListener("click",done);
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("splash"))done();});
+ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ setTimeout(done,reduce?1200:6500);
+ setTimeout(()=>document.getElementById("sp-go")?.focus({preventScroll:true}),reduce?100:3500);
+})();
