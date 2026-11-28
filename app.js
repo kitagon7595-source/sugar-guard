@@ -876,7 +876,7 @@ function bigTiles(){
 ICONS.risk='<path class="f" d="M12 3l8 4v5c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V7z"/><path d="M12 3l8 4v5c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V7z"/><path d="M12 8v5M12 16h.01" stroke-width="2.4"/>';
 ICONS.experts='<circle class="f" cx="12" cy="8" r="4"/><circle cx="12" cy="8" r="4"/><path d="M4.5 20c.8-3.6 3.8-5.5 7.5-5.5s6.7 1.9 7.5 5.5M12 14.5v3M10.5 16h3"/>';
 ICONS.contact='<path class="f" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/>';
-Object.assign(PAGE_COLOR,{risk:"#8E44AD",experts:"#2E6B8F",contact:"#06A36B"});
+Object.assign(PAGE_COLOR,{admin:"#0D4448",risk:"#8E44AD",experts:"#2E6B8F",contact:"#06A36B"});
 Object.assign(PD_TIP,{risk:["thinking","ตอบตามจริง 6 ข้อ ผลนี้ช่วยบอกว่าควรตรวจน้ำตาลเร็วแค่ไหน"],experts:["app","ทีมนี้คอยดูแลทุกเมนูและคำแนะนำของมื้อพอดีครับ"],contact:["app","ทักมาได้ทุกช่องทาง ทาง LINE ตอบเร็วที่สุดครับ"]});
 
 /* ---------- login gate after intro + per-user stats ---------- */
@@ -936,8 +936,99 @@ async function doInstall(){
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;syncInstallUI();});
 window.addEventListener("appinstalled",()=>{installEvt=null;syncInstallUI();const t=document.createElement("div");t.className="toast";t.innerHTML='<img src="'+PD+'thanks.webp" alt=""><span>ติดตั้งแอปมื้อพอดีเรียบร้อย ขอบคุณครับ</span>';document.body.append(t);setTimeout(()=>t.remove(),4500);});
 if("serviceWorker" in navigator&&location.protocol!=="file:")window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+/* ---------- admin dashboard: sign-ups, members, logins ---------- */
+const ADMIN_PIN="2569";
+let adminOk=false,adminSrc=null,adminRange=30;
+const dayIso=d=>d.toISOString().slice(0,10);
+const daysAgo=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-n);return dayIso(d);};
+function demoAccounts(){
+ let s=20261128;const rnd=()=>{s=(s*1664525+1013904223)%4294967296;return s/4294967296;};
+ const pick=(arr,w)=>{let r=rnd()*w.reduce((a,b)=>a+b,0);for(let i=0;i<arr.length;i++){r-=w[i];if(r<0)return arr[i];}return arr[arr.length-1];};
+ const fn=["สมชาย","สมหญิง","วิไล","ประเสริฐ","มาลี","สุรชัย","นงลักษณ์","อำนาจ","จันทร์เพ็ญ","บุญมี","ศิริพร","ธนากร","พรทิพย์","วีระ","อรุณี","ชัยวัฒน์","กาญจนา","สมศักดิ์","รัตนา","ปิยะ"];
+ const out={};
+ for(let i=0;i<214;i++){
+  const ago=Math.floor(90*(1-Math.sqrt(rnd())));const created=daysAgo(ago);
+  const plan=pick(["free","care","plus","cgm"],[64,22,9,5]);
+  const age=pick(ageGroups,[2,4,22,46,26]);
+  const conds=groups.filter(()=>rnd()<0.28);if(rnd()<0.55&&!conds.includes("เบาหวาน"))conds.unshift("เบาหวาน");
+  const loginDays=[];const eng=rnd(),freq=(plan==="free"?0.22:0.55)*eng,life=plan==="free"?Math.floor(rnd()*rnd()*60)+3:999;for(let d=ago;d>=0;d--){if(d===ago||(ago-d<=life&&rnd()<freq))loginDays.push(daysAgo(d));}
+  const email="demo"+i+"@example.com";
+  out[email]={no:"SG-"+(300000+i*37),name:fn[i%fn.length]+" "+String.fromCharCode(3585+Math.floor(rnd()*40))+".",email,age,conditions:conds,created,membership:plan==="free"?{plan:"free"}:{plan,cycle:rnd()<0.2?"yearly":"monthly",start:created,renew:addMonths(today(),1),autoRenew:rnd()>0.1},logins:loginDays.length+Math.floor(rnd()*3),lastLogin:loginDays[loginDays.length-1]+"T09:00:00",loginDays,_risk:rnd()<0.6?Math.min(17,Math.round(pick([1,4,7,10],[25,35,25,15])+rnd()*2)):null,_bmi:Math.floor(rnd()*6),_meals:Math.floor(rnd()*rnd()*40)};
+ }
+ return out;
+}
+function realAccounts(){const a=read(acctKey);return a&&typeof a==="object"?a:{};}
+function userRisk(email){try{const r=JSON.parse(localStorage.getItem(riskKey+"@"+email));return Array.isArray(r)&&r[0]?r[0].score:null;}catch{return null;}}
+function userCount(key,email){try{const r=JSON.parse(localStorage.getItem(key+"@"+email));return Array.isArray(r)?r.length:0;}catch{return 0;}}
+function adminData(){
+ const real=realAccounts();if(adminSrc===null)adminSrc=Object.keys(real).length>=3?"real":"demo";
+ const acc=adminSrc==="demo"?demoAccounts():real;
+ return Object.values(acc).filter(a=>a&&a.email).map(a=>{const ms=membership(a);return {name:a.name||"-",no:a.no||"-",email:a.email,age:a.age||"ไม่ระบุ",conds:a.conditions||[],created:a.created||today(),plan:ms.active?ms.plan.id:"free",planName:ms.active?ms.plan.name:"สมาชิกฟรี",monthly:ms.active?(ms.m?.cycle==="yearly"?Math.round(ms.plan.yearly/12):ms.plan.monthly):0,logins:a.logins||(a.loginDays||[]).length||1,last:(a.lastLogin||a.created||"").slice(0,10),days:a.loginDays&&a.loginDays.length?a.loginDays:[a.created],risk:a._risk!==undefined?a._risk:userRisk(a.email),bmi:a._bmi!==undefined?a._bmi:userCount(bmiKey,a.email),meals:a._meals!==undefined?a._meals:userCount(keys.meals,a.email)};});
+}
+/* svg charts */
+const esc=t=>html(String(t));
+function colChart(id,rows,{color="#0A7F84",unit="คน",h=220}={}){
+ const W=640,H=h,pl=34,pr=8,pt=12,pb=26,max=Math.max(1,...rows.map(r=>r[1]));const nice=max<=5?5:Math.ceil(max/5)*5;
+ const bw=(W-pl-pr)/rows.length,g=Math.min(2,bw*.2);
+ const ticks=[0,nice/2,nice];
+ return '<svg class="dv" id="'+id+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="กราฟแท่ง">'+ticks.map(t=>{const y=pt+(H-pt-pb)*(1-t/nice);return '<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y+'" y2="'+y+'" class="dv-grid"/><text x="'+(pl-6)+'" y="'+(y+4)+'" class="dv-ax" text-anchor="end">'+t+'</text>';}).join("")
+ +rows.map(([lab,v],i)=>{const x=pl+i*bw+g/2,bh=(H-pt-pb)*v/nice,y=H-pb-bh,w=Math.max(1,bw-g);const r=Math.min(4,w/2,bh);return '<g class="dv-hit" data-tip="'+esc(thai(lab))+' · <b>'+v+'</b> '+unit+'"><rect x="'+(pl+i*bw)+'" y="'+pt+'" width="'+bw+'" height="'+(H-pt-pb)+'" fill="transparent"/>'+(v?'<path d="M'+x+','+(H-pb)+'V'+(y+r)+'Q'+x+','+y+' '+(x+r)+','+y+'H'+(x+w-r)+'Q'+(x+w)+','+y+' '+(x+w)+','+(y+r)+'V'+(H-pb)+'Z" fill="'+color+'"/>':'')+'</g>';}).join("")
+ +rows.map(([lab],i)=>i%Math.ceil(rows.length/6)===0?'<text x="'+(pl+i*bw+bw/2)+'" y="'+(H-8)+'" class="dv-ax" text-anchor="middle">'+esc(lab.slice(8,10)+"/"+lab.slice(5,7))+'</text>':'').join("")
+ +'<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+(H-pb)+'" y2="'+(H-pb)+'" class="dv-base"/></svg>';
+}
+function lineChart(id,rows,{color="#C2185B",unit="คน",h=220}={}){
+ const W=640,H=h,pl=34,pr=10,pt=12,pb=26,max=Math.max(1,...rows.map(r=>r[1]));const nice=max<=5?5:Math.ceil(max/5)*5;
+ const X=i=>pl+(W-pl-pr)*(rows.length<2?0.5:i/(rows.length-1)),Y=v=>pt+(H-pt-pb)*(1-v/nice);
+ const d=rows.map(([,v],i)=>(i?"L":"M")+X(i).toFixed(1)+","+Y(v).toFixed(1)).join("");
+ const step=(W-pl-pr)/Math.max(1,rows.length-1);
+ return '<svg class="dv" id="'+id+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="กราฟเส้น">'+[0,nice/2,nice].map(t=>'<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(t)+'" y2="'+Y(t)+'" class="dv-grid"/><text x="'+(pl-6)+'" y="'+(Y(t)+4)+'" class="dv-ax" text-anchor="end">'+t+'</text>').join("")
+ +'<path d="'+d+'V'+(H-pb)+'H'+pl+'Z" fill="'+color+'" opacity=".08"/><path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="2" stroke-linejoin="round"/>'
+ +rows.map(([lab,v],i)=>'<g class="dv-hit" data-tip="'+esc(thai(lab))+' · <b>'+v+'</b> '+unit+'"><rect x="'+(X(i)-step/2)+'" y="'+pt+'" width="'+step+'" height="'+(H-pt-pb)+'" fill="transparent"/><line class="dv-cross" x1="'+X(i)+'" x2="'+X(i)+'" y1="'+pt+'" y2="'+(H-pb)+'"/><circle cx="'+X(i)+'" cy="'+Y(v)+'" r="4.5" fill="'+color+'" stroke="#fff" stroke-width="2" class="dv-dot"/></g>').join("")
+ +rows.map(([lab],i)=>i%Math.ceil(rows.length/6)===0?'<text x="'+X(i)+'" y="'+(H-8)+'" class="dv-ax" text-anchor="middle">'+esc(lab.slice(8,10)+"/"+lab.slice(5,7))+'</text>':'').join("")
+ +'<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+(H-pb)+'" y2="'+(H-pb)+'" class="dv-base"/></svg>';
+}
+function hBars(rows,{unit="คน",total}={}){
+ const max=Math.max(1,...rows.map(r=>r[1]));const tot=total||rows.reduce((a,r)=>a+r[1],0)||1;
+ return '<div class="hb">'+rows.map(([lab,v,c])=>'<div class="hb-row dv-hit" data-tip="'+esc(lab)+' · <b>'+v+'</b> '+unit+' ('+Math.round(v/tot*100)+'%)"><span class="hb-lab">'+esc(lab)+'</span><span class="hb-track"><i style="width:'+(v/max*100)+'%;background:'+(c||"#0A7F84")+'"></i></span><b class="hb-val">'+v+' <small>'+Math.round(v/tot*100)+'%</small></b></div>').join("")+'</div>';
+}
+function adminPage(){
+ if(!adminOk)return '<div class="page-intro"><h1>แดชบอร์ดทีมมื้อพอดี</h1><p class="sub">ข้อมูลผู้สมัคร สมาชิก และการเข้าระบบ สำหรับผู้ดูแล</p></div><form id="admin-pin" class="card admin-pin">'+pdSay("app","สำหรับทีมงานเท่านั้นครับ ใส่รหัสผู้ดูแลก่อนนะ")+'<label class="field">รหัสผู้ดูแล<input name="pin" type="password" inputmode="numeric" autocomplete="off" required></label><p class="status" role="status" id="pin-status"></p><button class="primary">เข้าดูแดชบอร์ด</button><p class="sub">รหัสต้นแบบ: 2569 (เปลี่ยนได้ที่ ADMIN_PIN ใน app.js)</p></form>';
+ const all=adminData(),from=daysAgo(adminRange-1),prevFrom=daysAgo(adminRange*2-1);
+ const inR=d=>d>=from,inPrev=d=>d>=prevFrom&&d<from;
+ const signups=all.filter(u=>inR(u.created)).length,prevS=all.filter(u=>inPrev(u.created)).length;
+ const paid=all.filter(u=>u.plan!=="free");const mrr=paid.reduce((s,u)=>s+u.monthly,0);
+ const active=all.filter(u=>u.days.some(inR)).length,prevA=all.filter(u=>u.days.some(inPrev)).length;
+ const logins=all.reduce((s,u)=>s+u.days.filter(inR).length,0);
+ const delta=(a,b)=>b?'<small class="'+(a>=b?"up":"down")+'">'+(a>=b?"▲":"▼")+' '+Math.abs(Math.round((a-b)/b*100))+'% เทียบช่วงก่อน</small>':'<small>ช่วงก่อนไม่มีข้อมูล</small>';
+ const series=[];for(let i=adminRange-1;i>=0;i--){const d=daysAgo(i);series.push([d,all.filter(u=>u.created===d).length,all.filter(u=>u.days.includes(d)).length]);}
+ const planC=[["free","สมาชิกฟรี","#257de0"],["care","Care","#f47230"],["plus","Plus","#00b894"],["cgm","Care CGM","#f2a600"]];
+ const planRows=planC.map(([k,l,c])=>{const p=PLANS.find(x=>x.id===k);return [p?p.name:l,all.filter(u=>u.plan===k).length,c];});
+ const ageRows=ageGroups.map(g=>[g,all.filter(u=>u.age===g).length]);
+ const condRows=groups.map(g=>[g,all.filter(u=>u.conds.includes(g)).length]).sort((a,b)=>b[1]-a[1]);
+ const rk=all.filter(u=>Number.isFinite(u.risk));const riskRowsA=[["ต่ำ (0–2)",rk.filter(u=>u.risk<=2).length,"#2E7D32"],["ปานกลาง (3–5)",rk.filter(u=>u.risk>2&&u.risk<=5).length,"#B7791F"],["สูง (6–8)",rk.filter(u=>u.risk>5&&u.risk<=8).length,"#E0632C"],["สูงมาก (9+)",rk.filter(u=>u.risk>8).length,"#C62828"]];
+ const recent=[...all].sort((a,b)=>(b.last||"").localeCompare(a.last||"")).slice(0,12);
+ return '<div class="page-intro"><h1>แดชบอร์ดทีมมื้อพอดี</h1><p class="sub">ข้อมูลผู้สมัคร สมาชิก และการเข้าระบบ</p></div>'
+ +'<div class="adm-bar"><div class="seg-pills" role="group" aria-label="แหล่งข้อมูล">'+[["real","ข้อมูลจริงในเครื่องนี้"],["demo","ข้อมูลจำลองสำหรับนำเสนอ"]].map(([k,l])=>btn(l,'data-adm-src="'+k+'" aria-pressed="'+(adminSrc===k)+'"')).join("")+'</div><div class="seg-pills" role="group" aria-label="ช่วงเวลา">'+[7,30,90].map(n=>btn(n+" วัน",'data-adm-range="'+n+'" aria-pressed="'+(adminRange===n)+'"')).join("")+'</div>'+btn("⬇ ส่งออก CSV",'data-adm-csv')+'</div>'
+ +(adminSrc==="demo"?'<p class="notice">กำลังแสดงข้อมูลจำลอง '+all.length+' บัญชี เพื่อการนำเสนอ ไม่ใช่ผู้ใช้จริง</p>':'<p class="notice">ข้อมูลจริงจากบัญชีที่สมัครในเบราว์เซอร์เครื่องนี้ ('+all.length+' บัญชี) ต้องมีเซิร์ฟเวอร์จึงจะรวมผู้ใช้จากทุกเครื่องได้</p>')
+ +'<div class="kpis"><div class="kpi"><span>ผู้สมัครทั้งหมด</span><b>'+all.length.toLocaleString("th-TH")+'</b><small>บัญชี</small></div><div class="kpi"><span>สมัครใหม่ '+adminRange+' วัน</span><b>'+signups+'</b>'+delta(signups,prevS)+'</div><div class="kpi"><span>สมาชิกแบบเสียเงิน</span><b>'+paid.length+'</b><small>'+(all.length?Math.round(paid.length/all.length*100):0)+'% ของผู้สมัคร</small></div><div class="kpi"><span>ผู้ใช้ที่เข้าระบบ '+adminRange+' วัน</span><b>'+active+'</b>'+delta(active,prevA)+'</div><div class="kpi"><span>เข้าระบบรวม</span><b>'+logins.toLocaleString("th-TH")+'</b><small>ครั้ง (วัน-ผู้ใช้)</small></div><div class="kpi"><span>รายได้สมาชิกต่อเดือน</span><b>'+baht(mrr)+'</b><small>ประมาณการ MRR</small></div></div>'
+ +'<div class="adm-grid"><section class="card adm-card"><h2>ผู้สมัครใหม่รายวัน</h2><p class="sub">จำนวนบัญชีที่สมัครในแต่ละวัน</p>'+colChart("c-signup",series.map(r=>[r[0],r[1]]),{color:"#0A7F84"})+'</section><section class="card adm-card"><h2>ผู้ใช้ที่เข้าระบบรายวัน</h2><p class="sub">จำนวนผู้ใช้ที่เข้าแอปในแต่ละวัน</p>'+lineChart("c-dau",series.map(r=>[r[0],r[2]]),{color:"#C2185B"})+'</section>'
+ +'<section class="card adm-card"><h2>แพ็กเกจสมาชิก</h2>'+hBars(planRows)+'</section><section class="card adm-card"><h2>ช่วงวัยผู้สมัคร</h2>'+hBars(ageRows)+'</section>'
+ +'<section class="card adm-card"><h2>เรื่องสุขภาพที่ต้องการให้ดูแล</h2><p class="sub">เลือกได้หลายข้อ</p>'+hBars(condRows,{total:all.length})+'</section><section class="card adm-card"><h2>ระดับความเสี่ยงเบาหวาน</h2><p class="sub">จากผู้ที่ทำแบบประเมิน '+rk.length+' คน</p>'+hBars(riskRowsA)+'</section></div>'
+ +'<section class="card adm-table"><h2>ผู้ใช้ที่เข้าระบบล่าสุด</h2><div class="tbl-wrap"><table><thead><tr><th>ชื่อ</th><th>เลขสมาชิก</th><th>แพ็กเกจ</th><th>วันที่สมัคร</th><th>เข้าล่าสุด</th><th>จำนวนครั้ง</th><th>บันทึก BMI</th></tr></thead><tbody>'+recent.map(u=>'<tr><td>'+esc(u.name)+'</td><td>'+esc(u.no)+'</td><td>'+esc(u.planName)+'</td><td>'+esc(thai(u.created))+'</td><td>'+esc(thai(u.last))+'</td><td>'+u.logins+'</td><td>'+u.bmi+'</td></tr>').join("")+'</tbody></table></div></section>'
+ +'<div class="actions">'+btn("ออกจากแดชบอร์ด",'data-adm-exit')+'</div>';
+}
+function adminCsv(){
+ const rows=adminData();const head=["ชื่อ","เลขสมาชิก","อีเมล","ช่วงวัย","แพ็กเกจ","วันที่สมัคร","เข้าล่าสุด","จำนวนครั้งที่เข้า","วันที่ใช้งาน","คะแนนความเสี่ยง","เรื่องสุขภาพ"];
+ const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+ const csv="﻿"+[head,...rows.map(u=>[u.name,u.no,u.email,u.age,u.planName,u.created,u.last,u.logins,u.days.length,u.risk??"",u.conds.join(" / ")])].map(r=>r.map(q).join(",")).join("\r\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="muepordee-members-"+today()+".csv";document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
+}
+/* tooltip for charts */
+(function(){const tip=document.createElement("div");tip.className="dv-tip";tip.hidden=true;document.body.append(tip);
+ const show=e=>{const g=e.target.closest?.(".dv-hit");if(!g){tip.hidden=true;document.querySelectorAll(".dv-hit.on").forEach(x=>x.classList.remove("on"));return;}document.querySelectorAll(".dv-hit.on").forEach(x=>x!==g&&x.classList.remove("on"));g.classList.add("on");tip.innerHTML=g.dataset.tip;tip.hidden=false;const x=Math.min(innerWidth-tip.offsetWidth-8,Math.max(8,e.clientX+14)),y=Math.max(8,e.clientY-tip.offsetHeight-12);tip.style.left=x+"px";tip.style.top=y+"px";};
+ document.addEventListener("pointermove",show);document.addEventListener("pointerdown",show);})();
 buildNav();
-const pages={energy:energyPage,glucose:glucosePage,home:storyHome,profile:memberPage,member:memberPage,checkout:checkoutPage,delivery,bowl,favorites,recipe,log,history,results:resultsPage,chat,report,family,future,settings,bmi:bmiPage,about:aboutPage,shop:shopPage,risk:riskPage,experts:expertsPage,contact:contactPage,login:loginGate};
+const pages={energy:energyPage,glucose:glucosePage,home:storyHome,profile:memberPage,member:memberPage,checkout:checkoutPage,delivery,bowl,favorites,recipe,log,history,results:resultsPage,chat,report,family,future,settings,bmi:bmiPage,about:aboutPage,shop:shopPage,risk:riskPage,experts:expertsPage,contact:contactPage,login:loginGate,admin:adminPage};
 function render(){
  const active=["recipe","log"].includes(page)?"favorites":page==="profile"||page==="checkout"?"member":page;
  document.querySelectorAll("nav button").forEach(b=>{if(b.dataset.page===active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
@@ -1013,6 +1104,10 @@ document.addEventListener("click",event=>{
  if(a){const target=document.getElementById(a.getAttribute("href").slice(1));if(target){event.preventDefault();target.scrollIntoView({behavior:"smooth",block:"start"});target.tabIndex=-1;target.focus({preventScroll:true});}return;}
  const b=event.target.closest("button");if(!b)return;
  const d=b.dataset;
+ if(d.admSrc){adminSrc=d.admSrc;render();app.querySelector('[data-adm-src="'+adminSrc+'"]')?.focus();return;}
+ if(d.admRange){adminRange=Number(d.admRange);render();app.querySelector('[data-adm-range="'+adminRange+'"]')?.focus();return;}
+ if(d.admCsv!==undefined){adminCsv();return;}
+ if(d.admExit!==undefined){adminOk=false;go("home");return;}
  if(d.install!==undefined){doInstall();return;}
  if(d.scroll){const t=document.getElementById(d.scroll);if(t){t.scrollIntoView({behavior:"smooth",block:"start"});t.querySelector("input")?.focus({preventScroll:true});}return;}
  if(d.copy){navigator.clipboard?.writeText(d.copy).then(()=>{b.textContent="คัดลอกแล้ว ✓";},()=>{b.textContent=d.copy;});return;}
@@ -1110,6 +1205,7 @@ function renderPlanFields(ids){
 app.addEventListener("submit",event=>{
  event.preventDefault();
  const form=event.target,data=new FormData(form);
+ if(form.id==="admin-pin"){if(String(data.get("pin")||"")===ADMIN_PIN){adminOk=true;render();focus("h1");}else form.querySelector("#pin-status").textContent="รหัสไม่ถูกต้อง";return;}
  if(form.id==="qbmi-form"){const w=Number(data.get("w")),h=Number(data.get("h"));const out=app.querySelector("#qbmi-out");if(!(w>=20&&w<=300)||!(h>=100&&h<=230)){out.innerHTML='<p class="notice">กรอกน้ำหนัก 20–300 กก. และส่วนสูง 100–230 ซม.</p>';return;}out.innerHTML=quickBmiResult(w,h);out.querySelector(".qbmi-num")?.setAttribute("tabindex","-1");out.querySelector(".qbmi-num")?.focus();return;}
  if(form.id==="risk-form"){const keys=["age","sex","bmi","waist","bp","fam"];const score=keys.reduce((s,k)=>s+Number(data.get(k)||0),0);if(!me())return;const row={id:uid(),date:today(),score};riskRows=[row,...riskRows].slice(0,50);write(riskKey,riskRows);riskShown=row;render();focus(".risk-res");return;}
  if(form.id==="contact-form"){const st=form.querySelector("#contact-status");const row={name:String(data.get("name")||"").trim().slice(0,80),reach:String(data.get("reach")||"").trim().slice(0,120),topic:String(data.get("topic")||"").slice(0,60),msg:String(data.get("msg")||"").trim().slice(0,1000),date:today()};if(!row.name||!row.reach||!row.msg){st.textContent="กรอกข้อมูลให้ครบ";return;}const list=read("mue-pordee-contact-v1");write("mue-pordee-contact-v1",[...(Array.isArray(list)?list:[]),row].slice(-30));form.reset();st.textContent="ได้รับข้อความแล้ว ทีมมื้อพอดีจะติดต่อกลับภายใน 1 วันทำการ (เดโม)";return;}
