@@ -659,3 +659,90 @@ main.shell>.card,main.shell>section.card,main.shell>.grid,main.shell>form.card,m
 @media (max-width:420px){.pd-team,.pd-cross{grid-template-columns:1fr}.pd-team img,.pd-cross img{max-width:160px}}
 .brand-lockup strong b,.foot-brand strong b{margin-left:0}
 @media (max-width:760px){.studio-media.pd-hero>img{height:300px;object-position:50% 0}}
+
+/* ===== น้องพอดี v2: cut-outs + motion ===== */
+.pd-cut{display:block;object-fit:contain;transform-origin:50% 100%;filter:drop-shadow(0 10px 12px rgba(46,70,40,.22));user-select:none}
+@keyframes pdBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes pdWave{0%,100%{transform:rotate(0)}20%{transform:rotate(-4deg)}40%{transform:rotate(3deg)}60%{transform:rotate(-2deg)}80%{transform:rotate(1deg)}}
+@keyframes pdTilt{0%,100%{transform:rotate(0)}50%{transform:rotate(-5deg) translateY(-2px)}}
+@keyframes pdNod{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-3px) rotate(2deg)}60%{transform:translateY(1px) rotate(-1deg)}}
+@keyframes pdHop{0%,60%,100%{transform:translateY(0) scale(1,1)}10%{transform:translateY(0) scale(1.04,.95)}25%{transform:translateY(-14px) scale(.97,1.04)}40%{transform:translateY(0) scale(1.03,.97)}}
+@keyframes pdBow{0%,55%,100%{transform:rotate(0) translateY(0)}20%,35%{transform:rotate(0) translateY(5px) scale(1,.97)}}
+@keyframes pdPoke{0%{transform:scale(1)}20%{transform:translateY(-22px) rotate(-6deg) scale(1.04)}45%{transform:translateY(0) rotate(4deg) scale(1.05,.94)}70%{transform:rotate(-2deg)}100%{transform:none}}
+@keyframes pdIn{from{opacity:0;transform:translateY(14px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes pdPop{0%{opacity:0;transform:scale(.6)}70%{transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}
+@keyframes pdSpin{to{transform:rotate(360deg)}}
+@keyframes pdTw{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1)}}
+.mv-bob{animation:pdBob 3.2s ease-in-out infinite}
+.mv-wave{animation:pdWave 2.6s ease-in-out infinite}
+.mv-tilt{animation:pdTilt 3.6s ease-in-out infinite}
+.mv-nod{animation:pdNod 2.4s ease-in-out infinite}
+.mv-hop{animation:pdHop 2.8s ease-in-out infinite}
+.mv-bow{animation:pdBow 3.4s ease-in-out infinite}
+.pd-cut.poke{animation:pdPoke .8s cubic-bezier(.3,1.4,.5,1) 1}
+/* hero stage */
+.studio-media.pd-hero{background:radial-gradient(circle at 50% 62%,#FFF7D5 0 34%,#F3E3B8 35% 52%,#E7D3A0 53%);display:grid;place-items:end center;overflow:hidden;min-height:420px}
+.pd-sun{position:absolute;left:50%;top:58%;width:150%;aspect-ratio:1;translate:-50% -50%;background:repeating-conic-gradient(from 0deg,rgba(255,220,75,.28) 0 8deg,transparent 8deg 22deg);animation:pdSpin 60s linear infinite;z-index:0;border-radius:50%}
+.pd-word{position:absolute;top:18px;left:0;right:0;text-align:center;font-family:Prompt,sans-serif;font-weight:700;font-size:clamp(44px,6vw,78px);color:#7FA77A;-webkit-text-stroke:2px #fff;text-shadow:0 4px 0 #F1E6C9,0 10px 18px rgba(80,60,20,.25);letter-spacing:1px;z-index:1;animation:pdIn .7s .1s both}
+.pd-hero-btn{position:relative;z-index:2;border:0;background:none;padding:0;margin:0;cursor:pointer;width:min(78%,430px);align-self:end;animation:pdIn .8s .25s both}
+.pd-hero-btn .pd-cut{width:100%;height:auto;margin-bottom:-4px}
+.pd-hero-btn:focus-visible{outline:3px solid #0A7F84;outline-offset:4px;border-radius:24px}
+.pd-hero-say{position:absolute;z-index:3;right:6%;top:30%;max-width:190px;padding:10px 14px;border-radius:18px 18px 18px 4px;background:#fff;color:#24543A;font:600 14px/1.4 Anuphan,sans-serif;box-shadow:0 10px 24px -14px rgba(0,0,0,.5);animation:pdPop .5s 1s both}
+.pd-hero-say.pop-in{animation:pdPop .45s both}
+.pd-spark{position:absolute;z-index:1;width:16px;height:16px;background:#FFDC4B;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:pdTw 2.4s ease-in-out infinite}
+.pd-spark.s1{left:12%;top:36%}.pd-spark.s2{right:14%;top:62%;animation-delay:.8s;width:12px;height:12px}.pd-spark.s3{left:22%;top:70%;animation-delay:1.5s;width:10px;height:10px}
+/* page tip v2 */
+.pd-tip{align-items:flex-end;padding:8px 14px 10px 4px;overflow:visible;animation:pdIn .5s .15s both}
+.pd-tip .pd-cut{width:74px;height:86px;border-radius:0;object-fit:contain;object-position:50% 100%;margin-top:-22px}
+/* say bubbles */
+.pd-say{display:flex;align-items:flex-end;gap:10px;margin:12px 0;animation:pdIn .5s both}
+.pd-say .pd-fig{flex:none;width:78px}
+.pd-say .pd-cut{width:78px;height:92px;object-position:50% 100%}
+.pd-bubble{position:relative;margin:0 0 14px;padding:10px 14px;border-radius:18px 18px 18px 4px;background:#FFF4D6;border:1px solid #F0DDA6;font-size:14.5px;line-height:1.5;color:#3C4B3A;animation:pdPop .45s .25s both}
+.pd-bubble b{display:block;font-family:Prompt,sans-serif;font-size:13px;color:#B7791F}
+.pd-say.good .pd-bubble{background:#E6F4E1;border-color:#BFDDB4}.pd-say.good .pd-bubble b{color:#2E7D32}
+/* note */
+.pd-note .pd-cut{width:46px;height:56px;object-position:50% 100%}
+/* strip v2 */
+.pd-pose{background:linear-gradient(180deg,#F6EFD9 0 62%,#fff 62%);padding-top:10px}
+.pd-pose .pd-cut{width:88%;aspect-ratio:auto;height:150px;object-fit:contain;object-position:50% 100%;margin:0 auto 6px;animation-play-state:paused}
+.pd-pose:hover .pd-cut,.pd-pose:focus-visible .pd-cut{animation-play-state:running}
+.pd-strip .pd-pose:nth-child(3n+1) .pd-cut{animation-play-state:running}
+/* empty state */
+.es-pd{display:block;margin:0 auto 6px;width:110px}.es-pd .pd-cut{width:110px;height:128px;margin:0 auto;object-position:50% 100%}
+/* member card, about, shop */
+.mc-pd{flex:none;width:64px;height:64px;border-radius:18px;background:radial-gradient(circle at 50% 70%,#FFF7D5,#D8F7F8);display:grid;place-items:end center;overflow:hidden}
+.mc-pd .pd-cut{width:60px;height:62px;filter:none}
+.pd-brand figure{position:relative;display:grid;place-items:end center;overflow:hidden;background:radial-gradient(circle at 50% 65%,#FFF7D5 0 30%,#F3E3B8 31% 50%,#E7D3A0 51%)}
+.pd-brand figure .pd-cut{position:relative;z-index:1;width:min(86%,380px);height:auto}
+.pd-team .pd-fig,.pd-cross .pd-fig{display:grid;place-items:end center;border-radius:22px;background:radial-gradient(circle at 50% 75%,#FFF7D5,#E9F1DF);aspect-ratio:440/486;overflow:hidden}
+.pd-team .pd-cut,.pd-cross .pd-cut{width:86%;height:auto}
+.ph-wrap.pd-prod{background:radial-gradient(circle at 50% 70%,#FFF7D5,#EADFC0)}
+.ph-wrap.pd-prod .food-photo{object-fit:contain;object-position:50% 100%;padding-top:10px}
+/* promo mascot cut-out */
+.p-mascot img.pd-cut{border:0;border-radius:0;background:none;box-shadow:none;aspect-ratio:auto;height:auto;filter:drop-shadow(0 16px 18px rgba(0,0,0,.4))}
+/* floating buddy */
+.pd-buddy{position:fixed;right:18px;bottom:18px;z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.pd-buddy[hidden]{display:none}
+.pd-buddy-btn{width:72px;height:72px;border-radius:50%;padding:0;border:3px solid #fff;background:radial-gradient(circle at 50% 75%,#FFF7D5,#CFE5B8);overflow:hidden;display:grid;place-items:end center;box-shadow:0 12px 26px -12px rgba(13,68,72,.7);cursor:pointer;animation:pdIn .5s .4s both}
+.pd-buddy-btn img{width:66px;height:68px;object-fit:contain;object-position:50% 100%;animation:pdBob 3s ease-in-out infinite}
+.pd-buddy-btn:hover img{animation:pdPoke .8s 1}
+.pd-buddy-msg{display:none;width:min(280px,calc(100vw - 36px));padding:12px 14px;border-radius:18px 18px 4px 18px;background:#fff;border:1px solid #E7DCB8;box-shadow:0 16px 30px -18px rgba(0,0,0,.5)}
+.pd-buddy.open .pd-buddy-msg{display:block;animation:pdPop .35s both}
+.pd-buddy-msg b{font-family:Prompt,sans-serif;color:#B7791F;font-size:13px}.pd-buddy-msg p{margin:4px 0 10px;font-size:14.5px;line-height:1.5}
+.pd-buddy-msg button{min-height:36px;padding:0 14px;font-size:13.5px}
+@media (max-width:760px){.studio-media.pd-hero{min-height:330px}.studio-media.pd-hero>img{height:auto}.pd-hero-btn{width:min(80%,300px)}.pd-hero-say{right:4%;top:auto;bottom:46%;max-width:140px;font-size:12.5px}.pd-word{font-size:44px;top:12px}
+ .pd-buddy{bottom:92px;right:12px}.pd-buddy-btn{width:60px;height:60px}.pd-buddy-btn img{width:54px;height:56px}
+ .pd-tip .pd-cut{width:58px;height:68px;margin-top:-12px}}
+@media (prefers-reduced-motion:reduce){.pd-cut,.pd-sun,.pd-spark,.pd-buddy-btn img,.pd-tip,.pd-say,.pd-bubble,.pd-hero-say,.pd-word,.pd-hero-btn{animation:none!important}}
+@media print{.pd-buddy{display:none!important}}
+.pd-team .pd-cut,.pd-cross .pd-cut,.pd-tip .pd-cut,.pd-note .pd-cut,.es-pd .pd-cut{aspect-ratio:auto;border-radius:0;object-fit:contain}
+.studio-media.pd-hero{grid-template-rows:auto 1fr;place-items:end center}
+.pd-word{position:relative;top:auto;grid-row:1;align-self:start;margin-top:22px}
+.pd-hero-btn{grid-row:2;width:auto;height:100%;max-height:330px;display:flex;align-items:flex-end;justify-content:center}
+.pd-hero-btn .pd-cut{width:auto;height:100%;max-height:330px;max-width:100%}
+.pd-hero-say{top:auto;bottom:52%;right:5%}
+.pd-brand figure .pd-cut{width:auto;max-height:300px;max-width:86%;margin-top:24px}
+@media (max-width:760px){.pd-hero-btn,.pd-hero-btn .pd-cut{max-height:240px}.studio-media.pd-hero{min-height:0}.pd-word{margin-top:14px}.pd-hero-say{bottom:40%}}
+.pd-word{color:#6A9A66;-webkit-text-stroke:10px #FFFBEE;paint-order:stroke fill;text-shadow:0 6px 14px rgba(80,60,20,.22)}
+@media (max-width:760px){.pd-brand figure{max-height:none;min-height:0;padding-top:6px}.pd-brand figure .pd-cut{max-height:250px;margin-top:12px}}
