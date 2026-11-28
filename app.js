@@ -524,7 +524,7 @@ function authForms(){
  const plan=chosenPlan||"care";
  return '<section class="card auth" id="auth"><div class="auth-tabs" role="tablist">'+[["signup","สมัครสมาชิก"],["login","เข้าสู่ระบบ"]].map(([k,l])=>'<button type="button" role="tab" class="fchip" data-auth="'+k+'" aria-selected="'+(authTab===k)+'" aria-pressed="'+(authTab===k)+'">'+l+'</button>').join("")+'</div>'
  +(authTab==="signup"
- ?'<form id="signup-form"><p class="notice">ต้นแบบเพื่อการศึกษา บัญชีและข้อมูลสุขภาพเก็บในเบราว์เซอร์นี้เท่านั้น กรอกข้อมูลสมมติ</p><div class="grid"><label class="field">ชื่อที่ใช้เรียก<input name="name" required maxlength="60" autocomplete="name"></label><label class="field">อีเมล<input name="email" type="email" required maxlength="120" autocomplete="email"></label><label class="field">เบอร์โทร (ไม่บังคับ)<input name="phone" type="tel" maxlength="20" autocomplete="tel"></label><label class="field">ตั้งรหัสผ่าน (อย่างน้อย 6 ตัว)<input name="pw" type="password" minlength="6" required autocomplete="new-password"></label></div><label class="field">ช่วงวัย<select name="age" required>'+option("","เลือกช่วงวัย",true)+ageGroups.map(a=>option(a,a,false)).join("")+'</select></label><fieldset class="conds"><legend>เรื่องสุขภาพที่อยากให้ทีมดูแล (เลือกได้หลายข้อ)</legend>'+groups.map(g=>'<label class="check"><input name="conditions" value="'+g+'" type="checkbox">'+g+'</label>').join("")+'</fieldset><label class="field">ประวัติการรักษาหรืออาหารที่ต้องเลี่ยง (ไม่บังคับ)<textarea name="care" rows="2" maxlength="500"></textarea></label><label class="field">แพ็กเกจ<select name="plan">'+PLANS.map(p=>option(p.id,p.name+(p.monthly?" · "+baht(p.monthly)+"/เดือน":" · ฟรี"),p.id===plan)).join("")+'</select></label><label class="check"><input type="checkbox" name="consent" required>ยินยอมให้เก็บข้อมูลสุขภาพเพื่อใช้ดูแลโภชนาการ และยอมรับเงื่อนไขสมาชิก</label>'+statusEl()+'<div class="actions"><button class="primary">สมัครสมาชิก</button></div></form>'
+ ?'<form id="signup-form"><p class="notice">ต้นแบบเพื่อการศึกษา บัญชีและข้อมูลสุขภาพเก็บในเบราว์เซอร์นี้เท่านั้น กรอกข้อมูลสมมติ</p><div class="grid"><label class="field">ชื่อที่ใช้เรียก<input name="name" required maxlength="60" autocomplete="name"></label><label class="field">อีเมล<input name="email" type="email" required maxlength="120" autocomplete="email"></label><label class="field">เบอร์โทร (ไม่บังคับ)<input name="phone" type="tel" maxlength="20" autocomplete="tel"></label><label class="field">ตั้งรหัสผ่าน (อย่างน้อย 6 ตัว)<input name="pw" type="password" minlength="6" required autocomplete="new-password"></label></div><label class="field">ช่วงวัย<select name="age" required>'+option("","เลือกช่วงวัย",true)+ageGroups.map(a=>option(a,a,false)).join("")+'</select></label><fieldset class="conds"><legend>เรื่องสุขภาพที่อยากให้ทีมดูแล (เลือกได้หลายข้อ)</legend>'+groups.map(g=>'<label class="check"><input name="conditions" value="'+g+'" type="checkbox">'+g+'</label>').join("")+'</fieldset><label class="field">ประวัติการรักษาหรืออาหารที่ต้องเลี่ยง (ไม่บังคับ)<textarea name="care" rows="2" maxlength="500"></textarea></label><label class="field">แพ็กเกจ<select name="plan">'+PLANS.map(p=>option(p.id,p.name+(p.monthly?" · "+baht(p.monthly)+"/เดือน":" · ฟรี"),p.id===plan)).join("")+'</select></label><label class="check"><input type="checkbox" name="consent" required>ยินยอมให้เก็บข้อมูลสุขภาพเพื่อใช้ดูแลโภชนาการ ส่งสถิติการใช้งานแบบไม่ระบุชื่อให้ทีมมื้อพอดี และยอมรับเงื่อนไขสมาชิก</label>'+statusEl()+'<div class="actions"><button class="primary">สมัครสมาชิก</button></div></form>'
  :'<form id="login-form"><label class="field">อีเมล<input name="email" type="email" required autocomplete="email"></label><label class="field">รหัสผ่าน<input name="pw" type="password" required autocomplete="current-password"></label>'+statusEl()+'<div class="actions"><button class="primary">เข้าสู่ระบบ</button></div><p class="sub">ยังไม่มีบัญชี? '+btn("สมัครสมาชิก",'data-auth="signup"',"link")+'</p></form>')+'</section>';
 }
 function memberPage(){
@@ -921,7 +921,7 @@ Object.assign(PD_TIP,{risk:["thinking","ตอบตามจริง 6 ข้�
 
 /* ---------- login gate after intro + per-user stats ---------- */
 function startSession(email,target,msg){
- const a=accounts[email];if(a){a.logins=(a.logins||0)+1;a.lastLogin=new Date().toISOString();a.loginDays=[...new Set([...(a.loginDays||[]),today()])].slice(-400);saveAccounts();}
+ const a=accounts[email];if(a){track(a.logins?"เข้าสู่ระบบ":"สมัครสมาชิก","",a);try{localStorage.setItem("mp-active-day@"+email,today());}catch{}}if(a){a.logins=(a.logins||0)+1;a.lastLogin=new Date().toISOString();a.loginDays=[...new Set([...(a.loginDays||[]),today()])].slice(-400);saveAccounts();}
  write(sessKey,email);
  try{sessionStorage.setItem("mp-flash",msg||"");sessionStorage.setItem("mp-splash","1");sessionStorage.setItem("mp-gate","1");if(checkoutItem)sessionStorage.setItem("mp-checkout",JSON.stringify(checkoutItem));}catch{}
  ignoreHash="#"+(target==="settings"?"my-data":target||"home");location.hash=ignoreHash;location.reload();
@@ -974,8 +974,39 @@ async function doInstall(){
  installSheet();
 }
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;syncInstallUI();});
-window.addEventListener("appinstalled",()=>{installEvt=null;syncInstallUI();const t=document.createElement("div");t.className="toast";t.innerHTML='<img src="'+PD+'thanks.webp" alt=""><span>ติดตั้งแอปมื้อพอดีเรียบร้อย ขอบคุณครับ</span>';document.body.append(t);setTimeout(()=>t.remove(),4500);});
+window.addEventListener("appinstalled",()=>{installEvt=null;track("ติดตั้งแอป");syncInstallUI();const t=document.createElement("div");t.className="toast";t.innerHTML='<img src="'+PD+'thanks.webp" alt=""><span>ติดตั้งแอปมื้อพอดีเรียบร้อย ขอบคุณครับ</span>';document.body.append(t);setTimeout(()=>t.remove(),4500);});
 if("serviceWorker" in navigator&&location.protocol!=="file:")window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+/* ---------- online data collection (Google Sheets via Apps Script) ---------- */
+const DATA_ENDPOINT="";            // วาง URL เว็บแอป Apps Script ที่นี่ (ลงท้าย /exec)
+const DATA_WRITE_KEY="mpd-write-2026";
+const deviceKind=()=>(isStandalone()?"แอป · ":"เว็บ · ")+({ios:"iPhone/iPad",android:"Android",windows:"Windows",mac:"Mac"}[platform()]||"อื่น ๆ");
+function track(event,value="",acc=me()){
+ if(!DATA_ENDPOINT||!acc)return;
+ const ms=membership(acc);
+ const body=JSON.stringify({k:DATA_WRITE_KEY,event,no:acc.no||"",age:acc.age||"",plan:ms.active?ms.plan.name:"สมาชิกฟรี",conds:(acc.conditions||[]).join(" / "),value:String(value).slice(0,80),device:deviceKind(),created:acc.created||""});
+ try{fetch(DATA_ENDPOINT,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body});}catch{}
+}
+function trackDaily(){const a=me();if(!a)return;const k="mp-active-day";let last="";try{last=localStorage.getItem(scoped(k))||"";}catch{}if(last===today())return;try{localStorage.setItem(scoped(k),today());}catch{}const days=new Set(a.loginDays||[]);if(!days.has(today())){a.loginDays=[...days,today()].slice(-400);saveAccounts();}track("เข้าใช้งาน");}
+let onlineRows=null,onlineErr="",onlineKey="";
+async function loadOnline(){
+ onlineErr="";onlineRows=null;
+ try{const r=await fetch(DATA_ENDPOINT+"?key="+encodeURIComponent(onlineKey));const j=await r.json();if(j.error){onlineErr=j.error==="bad key"?"รหัสอ่านข้อมูลไม่ถูกต้อง":j.error;onlineKey="";try{sessionStorage.removeItem("mp-read-key");}catch{}}else onlineRows=Array.isArray(j.rows)?j.rows:[];}
+ catch{onlineErr="ดึงข้อมูลออนไลน์ไม่ได้ ตรวจอินเทอร์เน็ตหรือการตั้งค่า Apps Script";}
+ if(page==="admin")render();
+}
+function onlineUsers(){
+ const by={};
+ for(const r of onlineRows||[]){const [t,ev,no,age,plan,conds,val,dev,created]=r;if(!no)continue;const d=String(t).slice(0,10);
+  const u=by[no]||(by[no]={name:no,no,email:no,age:age||"ไม่ระบุ",conds:conds?String(conds).split(" / ").filter(Boolean):[],created:String(created||d).slice(0,10),plan:"free",planName:"สมาชิกฟรี",monthly:0,logins:0,last:d,days:[],risk:null,bmi:0,meals:0,device:dev});
+  if(age)u.age=age;if(conds)u.conds=String(conds).split(" / ").filter(Boolean);
+  const p=PLANS.find(x=>x.name===plan);if(p){u.plan=p.id;u.planName=p.name;u.monthly=p.monthly||0;}
+  if(!u.days.includes(d))u.days.push(d);if(d>u.last)u.last=d;u.device=dev||u.device;
+  if(ev==="เข้าสู่ระบบ"||ev==="เข้าใช้งาน"||ev==="สมัครสมาชิก")u.logins++;
+  if(ev==="ประเมินความเสี่ยง"&&val!=="")u.risk=Number(val);
+  if(ev==="บันทึก BMI")u.bmi++;if(ev==="บันทึกมื้อ")u.meals++;
+ }
+ return Object.values(by);
+}
 /* ---------- admin dashboard: sign-ups, members, logins ---------- */
 const ADMIN_PIN="2569";
 let adminOk=false,adminSrc=null,adminRange=30;
@@ -1001,7 +1032,8 @@ function realAccounts(){const a=read(acctKey);return a&&typeof a==="object"?a:{}
 function userRisk(email){try{const r=JSON.parse(localStorage.getItem(riskKey+"@"+email));return Array.isArray(r)&&r[0]?r[0].score:null;}catch{return null;}}
 function userCount(key,email){try{const r=JSON.parse(localStorage.getItem(key+"@"+email));return Array.isArray(r)?r.length:0;}catch{return 0;}}
 function adminData(){
- const real=realAccounts();if(adminSrc===null)adminSrc=Object.keys(real).length>=3?"real":"demo";
+ const real=realAccounts();if(adminSrc===null)adminSrc=DATA_ENDPOINT?"online":Object.keys(real).length>=3?"real":"demo";
+ if(adminSrc==="online")return onlineUsers();
  const acc=adminSrc==="demo"?demoAccounts():real;
  return Object.values(acc).filter(a=>a&&a.email).map(a=>{const ms=membership(a);return {name:a.name||"-",no:a.no||"-",email:a.email,age:a.age||"ไม่ระบุ",conds:a.conditions||[],created:a.created||today(),plan:ms.active?ms.plan.id:"free",planName:ms.active?ms.plan.name:"สมาชิกฟรี",monthly:ms.active?(ms.m?.cycle==="yearly"?Math.round(ms.plan.yearly/12):ms.plan.monthly):0,logins:a.logins||(a.loginDays||[]).length||1,last:(a.lastLogin||a.created||"").slice(0,10),days:a.loginDays&&a.loginDays.length?a.loginDays:[a.created],risk:a._risk!==undefined?a._risk:userRisk(a.email),bmi:a._bmi!==undefined?a._bmi:userCount(bmiKey,a.email),meals:a._meals!==undefined?a._meals:userCount(keys.meals,a.email)};});
 }
@@ -1033,6 +1065,12 @@ function hBars(rows,{unit="คน",total}={}){
 }
 function adminPage(){
  if(!adminOk)return '<div class="page-intro"><h1>แดชบอร์ดทีมมื้อพอดี</h1><p class="sub">ข้อมูลผู้สมัคร สมาชิก และการเข้าระบบ สำหรับผู้ดูแล</p></div><form id="admin-pin" class="card admin-pin">'+pdSay("app","สำหรับทีมงานเท่านั้นครับ ใส่รหัสผู้ดูแลก่อนนะ")+'<label class="field">รหัสผู้ดูแล<input name="pin" type="password" inputmode="numeric" autocomplete="off" required></label><p class="status" role="status" id="pin-status"></p><button class="primary">เข้าดูแดชบอร์ด</button><p class="sub">รหัสต้นแบบ: 2569 (เปลี่ยนได้ที่ ADMIN_PIN ใน app.js)</p></form>';
+ if(adminSrc===null)adminData();
+ if(adminSrc==="online"){
+  if(!onlineKey){try{onlineKey=sessionStorage.getItem("mp-read-key")||"";}catch{}}
+  if(!onlineKey)return '<div class="page-intro"><h1>แดชบอร์ดทีมมื้อพอดี</h1></div><form id="read-key" class="card admin-pin">'+pdSay("app","ใส่รหัสอ่านข้อมูลจาก Google Sheets ก่อนนะครับ")+'<label class="field">รหัสอ่านข้อมูล (READ_KEY)<input name="rk" type="password" autocomplete="off" required></label><p class="status" role="status">'+html(onlineErr)+'</p><button class="primary">โหลดข้อมูลออนไลน์</button> '+btn("ดูข้อมูลจำลองแทน",'data-adm-src="demo"')+'</form>';
+  if(onlineRows===null){if(!onlineErr)loadOnline();return '<div class="page-intro"><h1>แดชบอร์ดทีมมื้อพอดี</h1></div><section class="card">'+(onlineErr?'<p class="notice">'+html(onlineErr)+'</p>'+btn("ลองใหม่",'data-adm-reload',"primary")+btn("ดูข้อมูลจำลอง",'data-adm-src="demo"'):pdSay("tracking","กำลังดึงข้อมูลจาก Google Sheets ครับ..."))+'</section>';}
+ }
  const all=adminData(),from=daysAgo(adminRange-1),prevFrom=daysAgo(adminRange*2-1);
  const inR=d=>d>=from,inPrev=d=>d>=prevFrom&&d<from;
  const signups=all.filter(u=>inR(u.created)).length,prevS=all.filter(u=>inPrev(u.created)).length;
@@ -1048,8 +1086,8 @@ function adminPage(){
  const rk=all.filter(u=>Number.isFinite(u.risk));const riskRowsA=[["ต่ำ (0–2)",rk.filter(u=>u.risk<=2).length,"#2E7D32"],["ปานกลาง (3–5)",rk.filter(u=>u.risk>2&&u.risk<=5).length,"#B7791F"],["สูง (6–8)",rk.filter(u=>u.risk>5&&u.risk<=8).length,"#E0632C"],["สูงมาก (9+)",rk.filter(u=>u.risk>8).length,"#C62828"]];
  const recent=[...all].sort((a,b)=>(b.last||"").localeCompare(a.last||"")).slice(0,12);
  return '<div class="page-intro"><h1>แดชบอร์ดทีมมื้อพอดี</h1><p class="sub">ข้อมูลผู้สมัคร สมาชิก และการเข้าระบบ</p></div>'
- +'<div class="adm-bar"><div class="seg-pills" role="group" aria-label="แหล่งข้อมูล">'+[["real","ข้อมูลจริงในเครื่องนี้"],["demo","ข้อมูลจำลองสำหรับนำเสนอ"]].map(([k,l])=>btn(l,'data-adm-src="'+k+'" aria-pressed="'+(adminSrc===k)+'"')).join("")+'</div><div class="seg-pills" role="group" aria-label="ช่วงเวลา">'+[7,30,90].map(n=>btn(n+" วัน",'data-adm-range="'+n+'" aria-pressed="'+(adminRange===n)+'"')).join("")+'</div>'+btn("⬇ ส่งออก CSV",'data-adm-csv')+'</div>'
- +(adminSrc==="demo"?'<p class="notice">กำลังแสดงข้อมูลจำลอง '+all.length+' บัญชี เพื่อการนำเสนอ ไม่ใช่ผู้ใช้จริง</p>':'<p class="notice">ข้อมูลจริงจากบัญชีที่สมัครในเบราว์เซอร์เครื่องนี้ ('+all.length+' บัญชี) ต้องมีเซิร์ฟเวอร์จึงจะรวมผู้ใช้จากทุกเครื่องได้</p>')
+ +'<div class="adm-bar"><div class="seg-pills" role="group" aria-label="แหล่งข้อมูล">'+[...(DATA_ENDPOINT?[["online","ข้อมูลออนไลน์ทุกเครื่อง"]]:[]),["real","ข้อมูลในเครื่องนี้"],["demo","ข้อมูลจำลองสำหรับนำเสนอ"]].map(([k,l])=>btn(l,'data-adm-src="'+k+'" aria-pressed="'+(adminSrc===k)+'"')).join("")+'</div><div class="seg-pills" role="group" aria-label="ช่วงเวลา">'+[7,30,90].map(n=>btn(n+" วัน",'data-adm-range="'+n+'" aria-pressed="'+(adminRange===n)+'"')).join("")+'</div>'+btn("⬇ ส่งออก CSV",'data-adm-csv')+'</div>'
+ +(adminSrc==="online"?'<p class="notice">ข้อมูลจริงจากผู้ใช้ทุกเครื่อง ผ่าน Google Sheets · '+(onlineRows||[]).length+' เหตุการณ์ · '+all.length+' สมาชิก (แสดงเป็นเลขสมาชิก ไม่ระบุชื่อ) '+btn("โหลดใหม่",'data-adm-reload')+'</p>':adminSrc==="demo"?'<p class="notice">กำลังแสดงข้อมูลจำลอง '+all.length+' บัญชี เพื่อการนำเสนอ ไม่ใช่ผู้ใช้จริง</p>':'<p class="notice">ข้อมูลจริงจากบัญชีที่สมัครในเบราว์เซอร์เครื่องนี้ ('+all.length+' บัญชี) ต้องมีเซิร์ฟเวอร์จึงจะรวมผู้ใช้จากทุกเครื่องได้</p>')
  +'<div class="kpis"><div class="kpi"><span>ผู้สมัครทั้งหมด</span><b>'+all.length.toLocaleString("th-TH")+'</b><small>บัญชี</small></div><div class="kpi"><span>สมัครใหม่ '+adminRange+' วัน</span><b>'+signups+'</b>'+delta(signups,prevS)+'</div><div class="kpi"><span>สมาชิกแบบเสียเงิน</span><b>'+paid.length+'</b><small>'+(all.length?Math.round(paid.length/all.length*100):0)+'% ของผู้สมัคร</small></div><div class="kpi"><span>ผู้ใช้ที่เข้าระบบ '+adminRange+' วัน</span><b>'+active+'</b>'+delta(active,prevA)+'</div><div class="kpi"><span>เข้าระบบรวม</span><b>'+logins.toLocaleString("th-TH")+'</b><small>ครั้ง (วัน-ผู้ใช้)</small></div><div class="kpi"><span>รายได้สมาชิกต่อเดือน</span><b>'+baht(mrr)+'</b><small>ประมาณการ MRR</small></div></div>'
  +'<div class="adm-grid"><section class="card adm-card"><h2>ผู้สมัครใหม่รายวัน</h2><p class="sub">จำนวนบัญชีที่สมัครในแต่ละวัน</p>'+colChart("c-signup",series.map(r=>[r[0],r[1]]),{color:"#0A7F84"})+'</section><section class="card adm-card"><h2>ผู้ใช้ที่เข้าระบบรายวัน</h2><p class="sub">จำนวนผู้ใช้ที่เข้าแอปในแต่ละวัน</p>'+lineChart("c-dau",series.map(r=>[r[0],r[2]]),{color:"#C2185B"})+'</section>'
  +'<section class="card adm-card"><h2>แพ็กเกจสมาชิก</h2>'+hBars(planRows)+'</section><section class="card adm-card"><h2>ช่วงวัยผู้สมัคร</h2>'+hBars(ageRows)+'</section>'
@@ -1111,7 +1149,7 @@ document.querySelector("#dialog").addEventListener("close",event=>{
 function save(kind,row){
  const list=kind==="meals"?meals:results;
  const next=list.some(item=>item.id===row.id)?list.map(item=>item.id===row.id?row:item):[row,...list];
- if(kind==="meals"){meals=next;page="history";}else{results=next;page="results";}
+ if(kind==="meals"){meals=next;page="history";track("บันทึกมื้อ",recipes[row.recipe]?.name||"");}else{results=next;page="results";}
  const ok=write(keys[kind],next);
  edit=null;savedId=row.id;status=ok?"บันทึกแล้ว":"เก็บได้เฉพาะระหว่างเปิดหน้านี้";
  render();app.querySelector("#status")?.scrollIntoView({block:"nearest"});
@@ -1146,6 +1184,7 @@ document.addEventListener("click",event=>{
  const d=b.dataset;
  if(d.admSrc){adminSrc=d.admSrc;render();app.querySelector('[data-adm-src="'+adminSrc+'"]')?.focus();return;}
  if(d.admRange){adminRange=Number(d.admRange);render();app.querySelector('[data-adm-range="'+adminRange+'"]')?.focus();return;}
+ if(d.admReload!==undefined){onlineRows=null;onlineErr="";render();return;}
  if(d.admCsv!==undefined){adminCsv();return;}
  if(d.admExit!==undefined){adminOk=false;go("home");return;}
  if(d.install!==undefined){doInstall();return;}
@@ -1245,9 +1284,10 @@ function renderPlanFields(ids){
 app.addEventListener("submit",event=>{
  event.preventDefault();
  const form=event.target,data=new FormData(form);
+ if(form.id==="read-key"){onlineKey=String(data.get("rk")||"").trim();try{sessionStorage.setItem("mp-read-key",onlineKey);}catch{}onlineRows=null;onlineErr="";render();return;}
  if(form.id==="admin-pin"){if(String(data.get("pin")||"")===ADMIN_PIN){adminOk=true;render();focus("h1");}else form.querySelector("#pin-status").textContent="รหัสไม่ถูกต้อง";return;}
  if(form.id==="qbmi-form"){const w=Number(data.get("w")),h=Number(data.get("h"));const out=app.querySelector("#qbmi-out");if(!(w>=20&&w<=300)||!(h>=100&&h<=230)){out.innerHTML='<p class="notice">กรอกน้ำหนัก 20–300 กก. และส่วนสูง 100–230 ซม.</p>';return;}out.innerHTML=quickBmiResult(w,h);out.querySelector(".qbmi-num")?.setAttribute("tabindex","-1");out.querySelector(".qbmi-num")?.focus();return;}
- if(form.id==="risk-form"){const keys=["age","sex","bmi","waist","bp","fam"];const score=keys.reduce((s,k)=>s+Number(data.get(k)||0),0);if(!me())return;const row={id:uid(),date:today(),score};riskRows=[row,...riskRows].slice(0,50);write(riskKey,riskRows);riskShown=row;render();focus(".risk-res");return;}
+ if(form.id==="risk-form"){const keys=["age","sex","bmi","waist","bp","fam"];const score=keys.reduce((s,k)=>s+Number(data.get(k)||0),0);if(!me())return;const row={id:uid(),date:today(),score};riskRows=[row,...riskRows].slice(0,50);track("ประเมินความเสี่ยง",score);write(riskKey,riskRows);riskShown=row;render();focus(".risk-res");return;}
  if(form.id==="contact-form"){const st=form.querySelector("#contact-status");const row={name:String(data.get("name")||"").trim().slice(0,80),reach:String(data.get("reach")||"").trim().slice(0,120),topic:String(data.get("topic")||"").slice(0,60),msg:String(data.get("msg")||"").trim().slice(0,1000),date:today()};if(!row.name||!row.reach||!row.msg){st.textContent="กรอกข้อมูลให้ครบ";return;}const list=read("mue-pordee-contact-v1");write("mue-pordee-contact-v1",[...(Array.isArray(list)?list:[]),row].slice(-30));form.reset();st.textContent="ได้รับข้อความแล้ว ทีมมื้อพอดีจะติดต่อกลับภายใน 1 วันทำการ (เดโม)";return;}
  if(form.id==="b2b-form"){const org=String(data.get("org")||"").trim().slice(0,120),email=String(data.get("email")||"").trim().slice(0,120),staff=Number(data.get("staff"));const st=form.querySelector("#b2b-status");if(!org||!email||!(staff>0)){st.textContent="กรอกข้อมูลให้ครบ";return;}const list=read("mue-pordee-b2b-v1");const next=[...(Array.isArray(list)?list:[]),{org,email,staff,date:today()}].slice(-20);const ok=write("mue-pordee-b2b-v1",next);form.reset();st.textContent=ok?"ได้รับความสนใจของ "+org+" แล้ว ทีมมื้อพอดีจะติดต่อกลับทางอีเมล (เดโม)":"บันทึกได้เฉพาะระหว่างเปิดหน้านี้";return;}
  if(form.id==="bowl-goals-form"){
@@ -1299,7 +1339,7 @@ app.addEventListener("submit",event=>{
   if(!validDate(date)||date>today()){announce("เลือกวันที่ที่ไม่เกินวันนี้");return;}
   if(!/^\d{2}:\d{2}$/.test(time)){announce("ใส่เวลาที่วัด");return;}
   if(!(v>=20&&v<=600)){announce("กรอกค่า 20–600 mg/dL");return;}
-  glucose=[...glucose,{id:uid(),date,time,v,ctx,src}];const ok=saveGlucose();
+  glucose=[...glucose,{id:uid(),date,time,v,ctx,src}];const ok=saveGlucose();track("บันทึกน้ำตาล",v);
   status=v<70?"บันทึกแล้ว · ค่าต่ำกว่า 70 mg/dL ให้ทำตามแผนรับมือภาวะน้ำตาลต่ำที่แพทย์ให้ไว้ หากมีอาการผิดปกติ ซึม หรือไม่รู้สึกตัว โทร 1669":v>250?"บันทึกแล้ว · ค่าสูงกว่า 250 mg/dL หากสูงต่อเนื่องหรือมีอาการผิดปกติ ควรติดต่อแพทย์หรือทีมรักษา":ok?"บันทึกแล้ว":"เบราว์เซอร์ไม่อนุญาตให้บันทึก";
   render();app.querySelector("#status")?.scrollIntoView({block:"center"});
   return;
@@ -1346,7 +1386,7 @@ app.addEventListener("submit",event=>{
   a.payments.push({no:receiptNo(),date:today(),amount:total,label:p.name+" · "+(checkoutItem.cycle==="yearly"?"รายปี":"รายเดือน")+(a.feePaid?"":" + ค่าแรกเข้า"),method});
   if(p.cgm&&!a.cgm?.status){const addr=String(data.get("address")||"").trim(),tel=String(data.get("tel")||"").trim();if(!addr||!tel){a.payments.pop();announce("กรอกที่อยู่และเบอร์ติดต่อสำหรับจัดส่งเครื่อง CGM");return;}a.cgm={status:"shipping",address:addr.slice(0,300),tel:tel.slice(0,20),shipped:today(),used:{}};}
   a.feePaid=true;a.membership={plan:p.id,cycle:checkoutItem.cycle,start:today(),renew:addMonths(today(),checkoutItem.cycle==="yearly"?12:1),autoRenew:true};
-  checkoutItem=null;saveAccounts();memberMsg="ชำระเงินเรียบร้อย ยินดีต้อนรับสู่"+p.name+(p.cgm?" · เรากำลังจัดส่งเครื่อง CGM":" · นัดปรึกษาได้ทันที");go("member");
+  checkoutItem=null;saveAccounts();track("ชำระแพ็กเกจ",p.name+" "+baht(total));memberMsg="ชำระเงินเรียบร้อย ยินดีต้อนรับสู่"+p.name+(p.cgm?" · เรากำลังจัดส่งเครื่อง CGM":" · นัดปรึกษาได้ทันที");go("member");
   return;
  }
  if(form.id==="health-form"){
@@ -1378,7 +1418,7 @@ app.addEventListener("submit",event=>{
   if(!validDate(date)||date>today()){announce("เลือกวันที่ที่ไม่เกินวันนี้");return;}
   const row={id:uid(),date,w,h,waist,minor};
   if(!me()){bmiShown=row;status="";render();focus(".bmi-result");return;}
-  bmiRows=[row,...bmiRows];const ok=write(bmiKey,bmiRows);bmiShown=row;status=ok?"บันทึกผลแล้ว":"แสดงผลแล้ว แต่เบราว์เซอร์ไม่อนุญาตให้บันทึก";render();focus(".bmi-result");
+  bmiRows=[row,...bmiRows];const ok=write(bmiKey,bmiRows);if(!minor)track("บันทึก BMI",bmiOf(w,h).toFixed(1));bmiShown=row;status=ok?"บันทึกผลแล้ว":"แสดงผลแล้ว แต่เบราว์เซอร์ไม่อนุญาตให้บันทึก";render();focus(".bmi-result");
   return;
  }
  if(form.id==="profile-form"){
@@ -1423,7 +1463,7 @@ app.addEventListener("submit",event=>{
 });
 try{const c=JSON.parse(sessionStorage.getItem("mp-checkout")||"null");sessionStorage.removeItem("mp-checkout");if(c&&me())checkoutItem=c;}catch{}
 fromHash();
-render();updateCartBadge();flash();syncInstallUI();
+render();updateCartBadge();flash();syncInstallUI();trackDaily();
 if(!document.getElementById("splash"))maybeGate();
 
 /* ---------- intro splash ---------- */
