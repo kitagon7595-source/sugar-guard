@@ -619,9 +619,15 @@ function promoReel(){
  const offers=[
   ["Sugar Guard","สีสันชวนกิน รสกลมกล่อม","เลือกไอเดียมื้อจากคอลเลกชันสำหรับคนที่กำลังดูแลระดับน้ำตาล","images/nong-pordee-serving.svg","น้องพอดีถือจานอาหาร","ดูเมนู","favorites"],
   ["SUN Fuel Kitchen","มีสูตรให้ทำ มีมื้อให้สั่ง","ดูแนวทางทำเอง หรือทดลองเลือกมื้อพร้อมทานจาก SUN Fuel Kitchen",photos["sun-m1"],"จานอาหารจาก SUN Fuel Kitchen","ดูเมนูครัว SUN Fuel","favorites"],
-  ["สมาชิกมื้อพอดี","ดูแลมื้ออาหารต่อเนื่อง","ดูสิทธิ์สมาชิกสำหรับสูตร โภชนาการ บันทึกมื้อ และการปรึกษาในต้นแบบ",mascotImage,"น้องพอดีเชฟหมวกขาว","ดูแพ็กเกจ","member"]
+  ["สมาชิกมื้อพอดี","ดูแลมื้ออาหารต่อเนื่อง","ดูสิทธิ์สมาชิกสำหรับสูตร โภชนาการ บันทึกมื้อ และการปรึกษาในต้นแบบ","images/nong-pordee-greeting.svg","น้องพอดีเชฟหมวกขาว","ดูแพ็กเกจ","member"]
  ];
- const scenes=offers.map(([brand,title,copy,img,alt,label,route],i)=>'<div class="scene" data-i="'+i+'"><div class="p-copy"><p class="p-kick">'+brand+'</p><h2>'+title+'</h2><p>'+copy+'</p><div class="actions">'+goBtn(label,route,"primary")+'</div></div><img class="mp-ad-image" src="'+img+'" alt="'+alt+'" loading="lazy" decoding="async"></div>');
+ const backdrops=[photos["sun-m1"],photos["sun-b5"],photos["sun-p3"]];
+ const scenes=offers.map(([brand,title,copy,img,alt,label,route],i)=>
+  '<div class="scene" data-i="'+i+'"><img class="retro-bg" src="'+backdrops[i]+'" alt="" decoding="async"><div class="retro-shade"></div>'+
+  '<div class="p-copy"><p class="p-kick rise" style="--d:.08s">'+brand+'</p>'+
+  '<h2 class="rise" style="--d:.24s">'+title+'</h2><p class="rise" style="--d:.42s">'+copy+'</p>'+
+  '<div class="actions rise" style="--d:.6s">'+goBtn(label,route,"primary shine")+'</div></div>'+
+  '<img class="mp-ad-image pop" style="--d:.55s" src="'+img+'" alt="'+alt+'" decoding="async"></div>');
  return '<section class="promo mp-promo" id="promo" aria-roledescription="carousel" aria-label="โฆษณามื้อพอดี"><div class="p-stage">'+scenes.join("")+'</div><div class="p-ctrl"><div class="p-dots" role="group" aria-label="เลือกโฆษณา">'+offers.map(([name],i)=>'<button type="button" class="p-dot" data-promo="'+i+'" aria-label="'+name+'"><i></i></button>').join("")+'</div><button type="button" class="p-pause" data-promo-pause aria-pressed="false" aria-label="หยุดการสลับโฆษณา"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ic-pause" d="M8 5v14M16 5v14"/><path class="ic-play" d="M8 5l11 7-11 7z"/></svg></button></div><span class="p-ad">โฆษณา</span></section>';
 }
 const reduceMotion=()=>window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
