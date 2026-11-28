@@ -677,3 +677,17 @@ header nav .nav{font-size:clamp(.78rem,1.5vw,1rem);font-weight:700}
 @keyframes mp-mascot-greet{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-7px) rotate(-3deg)}62%{transform:translateY(-5px) rotate(2deg)}}
 @media(max-width:650px){.mp-promo .mp-mascot-stage img{height:145px}}
 @media(prefers-reduced-motion:reduce){.mp-hero figure .mp-mascot-stage img,.mp-promo .mp-mascot-stage img{animation:none}}
+
+.mp-pose{display:block;width:100%;height:100%;overflow:hidden;transform-origin:50% 96%}
+.mp-role-guide{padding:clamp(1rem,3vw,2rem);border-radius:1.5rem;background:#edf4e8}
+.mp-role-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.65rem}
+.mp-role-card{min-width:0;min-height:48px;display:grid;justify-items:center;align-content:end;gap:.45rem;border:1px solid transparent;border-radius:1rem;padding:.6rem;color:#173c30;background:transparent;font:inherit;font-weight:700}
+.mp-role-card:hover,.mp-role-card:focus-visible{background:#ffffff75;border-color:#b9ceb6}
+.mp-role-card .mp-pose{height:clamp(88px,16vw,156px);width:100%}
+.mp-role-card .mp-pose.is-live,.mp-promo .scene.on .mp-pose,.mp-hero .mp-pose{animation:mp-pose-gesture 1.35s cubic-bezier(.36,0,.25,1) both}
+.mp-promo .mp-pose{height:clamp(140px,23vw,235px)}
+.mp-hero .mp-pose{height:clamp(205px,29vw,305px)}
+.mp-bmi-pose{float:inline-end;width:clamp(65px,16vw,110px);height:104px;margin:0 0 .5rem .75rem}
+@keyframes mp-pose-gesture{0%,100%{transform:none}30%{transform:translateY(var(--pose-lift)) rotate(var(--pose-tilt))}58%{transform:translateY(calc(var(--pose-lift) * .45)) rotate(var(--pose-settle))}}
+@media(max-width:650px){.mp-role-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mp-promo .mp-pose{height:145px}}
+@media(prefers-reduced-motion:reduce){.mp-role-card .mp-pose.is-live,.mp-promo .scene.on .mp-pose,.mp-hero .mp-pose{animation:none}}
