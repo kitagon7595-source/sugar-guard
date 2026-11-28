@@ -981,3 +981,8 @@ body.gate-on main{padding-top:24px}
 .aff-buy{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:10px;padding-top:10px;border-top:1px dashed #E2D6B2;font-size:14px;color:#5B6E70}
 .aff-buy a{color:#0A7F84;font-weight:600;text-decoration:underline;min-height:36px;display:inline-flex;align-items:center}
 .aff-note{margin-top:14px}
+.logout-btn{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 14px;border-radius:99px;border:1.5px solid #E7B8B0;background:#fff;color:#A63A22;font:600 15px Prompt,sans-serif;cursor:pointer;white-space:nowrap}
+.logout-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.logout-btn[hidden]{display:none}
+.logout-btn:hover,.logout-btn:focus-visible{background:#FDEDEA}
+@media (max-width:760px){.logout-btn span{display:none}.logout-btn{padding:0 10px}}

@@ -560,6 +560,7 @@ function startPlan(planId){
  checkoutItem={type:"plan",plan:planId,cycle};go("checkout");
 }
 function updateAcct(){
+ const lo=document.querySelector("#logout-btn");if(lo)lo.hidden=!me();document.querySelectorAll("[data-logout-foot]").forEach(x=>x.hidden=!me());
  const el=document.querySelector("#acct");if(!el)return;const a=me();
  el.innerHTML=a?'<span class="acct-ava" aria-hidden="true">'+html([...a.name][0]||"S")+'</span><span class="acct-txt"><b>'+html(a.name)+'</b><small>'+membership(a).plan.name+'</small></span>':'<span class="acct-txt"><b>เข้าสู่ระบบ</b><small>สมัครสมาชิก</small></span>';
 }
@@ -920,6 +921,7 @@ Object.assign(PAGE_COLOR,{admin:"#0D4448",risk:"#8E44AD",experts:"#2E6B8F",conta
 Object.assign(PD_TIP,{risk:["thinking","ตอบตามจริง 6 ข้อ ผลนี้ช่วยบอกว่าควรตรวจน้ำตาลเร็วแค่ไหน"],experts:["app","ทีมนี้คอยดูแลทุกเมนูและคำแนะนำของมื้อพอดีครับ"],contact:["app","ทักมาได้ทุกช่องทาง ทาง LINE ตอบเร็วที่สุดครับ"]});
 
 /* ---------- login gate after intro + per-user stats ---------- */
+function doLogout(){write(sessKey,null);try{sessionStorage.setItem("mp-flash","ออกจากระบบแล้ว แล้วพบกันใหม่นะครับ");sessionStorage.setItem("mp-gate","1");}catch{}ignoreHash="#home";location.hash="#home";location.reload();}
 function startSession(email,target,msg){
  const a=accounts[email];if(a){track(a.logins?"เข้าสู่ระบบ":"สมัครสมาชิก","",a);try{localStorage.setItem("mp-active-day@"+email,today());}catch{}}if(a){a.logins=(a.logins||0)+1;a.lastLogin=new Date().toISOString();a.loginDays=[...new Set([...(a.loginDays||[]),today()])].slice(-400);saveAccounts();}
  write(sessKey,email);
@@ -1237,7 +1239,8 @@ document.addEventListener("click",event=>{
   case "clear-picks":mealPicks={};saveMealPicks();renderPickList();renderCalc();app.querySelector("#pick-search")?.focus();break;
   case "bowl-cart":{const s=bowlState();let n=0;if(s.ready){const key="bowl:"+bst.bar+":"+s.sel.map(r=>r.i+"x"+r.q).join("-");addToCart({key,label:(bst.bar==="Poke"?"โปเกโบวล์":"สลัด")+" · "+s.sel.map(r=>r.th+(r.q!==1?" ×"+qs(r.q):"")).join(" / "),unit:s.price,qty:bst.n});n++;}for(const x of s.extras.filter(x=>x.orderable)){addToCart({key:"dish:"+x.id,label:x.name,unit:x.price,qty:x.q});n++;}const skipped=s.extras.filter(x=>!x.orderable).length;bst.msg="ใส่ตะกร้าแล้ว "+n+" รายการ"+(skipped?" · สูตรทำเอง "+skipped+" รายการไม่ได้ใส่":"")+" "+goBtn("ไปที่ตะกร้า","delivery");showBowl();app.querySelector('#btotal .status button')?.focus();break;}
   case "breset":bst.sel.clear();bst.q={};bst.msg="";mealPicks={};saveMealPicks();render();focus("h1");break;
-  case "logout":write(sessKey,null);try{sessionStorage.setItem("mp-flash","ออกจากระบบแล้ว");sessionStorage.setItem("mp-gate","1");}catch{}ignoreHash="#home";location.hash="#home";location.reload();break;
+  case "logout":doLogout();break;
+   case "logout-ask":modal("ออกจากระบบหรือไม่","ข้อมูลสุขภาพของคุณยังเก็บอยู่ในบัญชี เข้าสู่ระบบใหม่ได้ทุกเมื่อ","ออกจากระบบ",doLogout);break;
   case "cancel-renew":modal("ยกเลิกการต่ออายุหรือไม่","สิทธิ์สมาชิกยังใช้ได้จนถึง "+thai(me().membership.renew)+" หลังจากนั้นจะเปลี่ยนเป็นแพ็กเกจทั่วไป","ยกเลิกการต่ออายุ",()=>{me().membership.autoRenew=false;saveAccounts();memberMsg="ยกเลิกการต่ออายุแล้ว ใช้สิทธิ์ได้ถึง "+thai(me().membership.renew);render();focus("h1");});break;
   case "resume-renew":me().membership.autoRenew=true;saveAccounts();memberMsg="เปิดต่ออายุอัตโนมัติแล้ว";render();focus("h1");break;
   case "cgm-received":{const a=me();if(!a?.cgm)break;a.cgm.status="received";saveAccounts();memberMsg="ยืนยันได้รับเครื่อง CGM แล้ว";render();focus(".notice.success");break;}
