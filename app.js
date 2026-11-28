@@ -79,8 +79,11 @@ function legacyDate(s){
  const iso=[+year>2400?+year-543:+year,month.padStart(2,"0"),day.padStart(2,"0")].join("-");
  return validDate(iso)?iso:null;
 }
-function read(key){try{return JSON.parse(localStorage.getItem(key));}catch{return null;}}
-function write(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true;}catch{return false;}}
+const GLOBAL_KEYS=new Set(["sugar-guard-accounts-v1","sugar-guard-session-v1","mue-pordee-b2b-v1","mue-pordee-contact-v1"]);
+const UID=(()=>{try{const s=JSON.parse(localStorage.getItem("sugar-guard-session-v1"));const a=JSON.parse(localStorage.getItem("sugar-guard-accounts-v1"));return typeof s==="string"&&a&&typeof a==="object"&&a[s]?s:null;}catch{return null;}})();
+const scoped=k=>UID&&!GLOBAL_KEYS.has(k)?k+"@"+UID:k;
+function read(key){try{return JSON.parse(localStorage.getItem(scoped(key)));}catch{return null;}}
+function write(key,value){try{localStorage.setItem(scoped(key),JSON.stringify(value));return true;}catch{return false;}}
 function loadRows(kind,decode){
  const current=read(keys[kind]);
  const old=read(keys[kind].replace(/v2$/,"v1"));
@@ -529,7 +532,7 @@ function memberPage(){
  if(!a)return '<div class="page-intro"><h1>สมาชิกมื้อพอดี</h1><p class="sub">ใช้เมนู สูตร และเครื่องมือได้ฟรี สมัครสมาชิกเมื่อต้องการให้นักกำหนดอาหารดูแลต่อเนื่อง</p></div>'+planCards(null)+authForms();
  const ms=membership(a),q=quotaInfo(a),bk=(a.bookings||[]).filter(b=>b.status==="booked").sort((x,y)=>(x.date+x.time).localeCompare(y.date+y.time));
  const stateTxt={free:"แพ็กเกจทั่วไป",active:"ใช้งานอยู่ · ต่ออายุอัตโนมัติ",ending:"ยกเลิกต่ออายุแล้ว",expired:"หมดอายุ"}[ms.state];
- return '<div class="page-intro"><h1>สวัสดี '+html(a.name)+'</h1><p class="sub">จัดการสมาชิก นัดปรึกษา และข้อมูลสุขภาพของคุณ</p></div>'+(memberMsg?'<p class="notice success pd-note" role="status">'+pdImg("thanks")+'<span>'+memberMsg+'</span></p>':'')
+ return '<div class="page-intro"><h1>สวัสดี '+html(a.name)+'</h1><p class="sub">จัดการสมาชิก นัดปรึกษา และข้อมูลสุขภาพของคุณ</p></div>'+(memberMsg?'<p class="notice success pd-note" role="status">'+pdImg("thanks")+'<span>'+memberMsg+'</span></p>':'')+myStats(a)
  +'<div class="grid member-grid"><section class="member-card"><div class="mc-top"><span class="mc-pd">'+pdImg("thanks")+'</span><div><span class="mc-brand">มื้อพอดี <span lang="en">Member</span></span><strong>'+html(a.name)+'</strong><span class="mc-no">'+html(a.no)+'</span></div></div><div class="mc-plan"><span class="mc-badge">'+ms.plan.name+'</span><span>'+stateTxt+'</span></div>'+(ms.m&&ms.state!=="free"?'<p class="mc-date">'+(ms.state==="ending"?"ใช้สิทธิ์ได้ถึง ":ms.state==="expired"?"หมดอายุเมื่อ ":"ต่ออายุครั้งถัดไป ")+html(thai(ms.m.renew))+' · '+(ms.m.cycle==="yearly"?"รายปี":"รายเดือน")+'</p>':'')+'</section>'
  +'<section class="card"><h2>สิทธิ์ปรึกษาเดือนนี้</h2>'+(ms.plan.quota?'<p class="quota-num"><b>'+q.left+'</b> / '+q.quota+' ครั้ง</p><div class="ecal-prog"><i style="width:'+(q.used/q.quota*100)+'%"></i></div>':'<p class="sub">แพ็กเกจทั่วไปยังไม่มีสิทธิ์ปรึกษา</p>')+(q.singles?'<p>มีสิทธิ์ปรึกษารายครั้งเหลือ '+q.singles+' ครั้ง</p>':'')+'<div class="actions">'+(canConsult(a)?goBtn("นัดปรึกษา","chat","primary"):btn("ซื้อปรึกษารายครั้ง "+baht(SINGLE_CONSULT),'data-buy-single','primary'))+'</div>'+(bk.length?'<h3>นัดหมายที่จะถึง</h3>'+bk.map(b=>'<article class="record"><strong>'+html(thai(b.date))+' · '+html(b.time)+' น.</strong><p>'+(b.type==="video"?"วิดีโอคอล":"แชท")+' กับนักกำหนดอาหาร'+(b.single?' · สิทธิ์รายครั้ง':'')+'</p>'+btn("ยกเลิกนัด",'data-cancel-booking="'+html(b.id)+'"')+'</article>').join(""):'')+'</section></div>'+cgmCard(a)
  +'<section class="card"><h2>'+(ms.state==="free"||ms.state==="expired"?"อัปเกรดเพื่อรับการดูแล":"เปลี่ยนแพ็กเกจ")+'</h2>'+planCards(ms.state==="free"||ms.state==="expired"?"free":ms.plan.id)+(ms.m&&ms.state!=="free"&&ms.state!=="expired"?'<div class="actions">'+(ms.state==="active"?btn("ยกเลิกการต่ออายุ",'data-action="cancel-renew"'):btn("เปิดต่ออายุอัตโนมัติ",'data-action="resume-renew"',"primary"))+'</div>':'')+'</section>'
@@ -586,7 +589,7 @@ function featureGrid(){
 const PAGE_TITLE={recipe:"สูตรอาหาร",log:"บันทึกมื้อ",checkout:"ชำระเงิน",profile:"สมาชิก"};
 const PAGE_SUB={history:"มื้อที่บันทึกไว้ทั้งหมด แก้ไขหรือลบได้ และใช้สร้างรายงานพบแพทย์",report:"สรุปมื้อและผลตรวจตามช่วงวันที่ พิมพ์หรือบันทึกเป็น PDF ไปให้แพทย์ดู",family:"วางเมนูหลายวันสำหรับทั้งบ้าน แล้วรวมรายการวัตถุดิบที่ต้องซื้อ",future:"ฟีเจอร์ที่ทีมกำลังพัฒนา บอกเราได้ว่าอยากได้อะไรก่อน",settings:"ข้อมูลทั้งหมดของต้นแบบนี้เก็บอยู่ในเบราว์เซอร์ของคุณ",log:"ปรับปริมาณตามที่กินจริง ข้อมูลนี้ใช้ในประวัติและรายงาน",results:"ใช้ข้อมูลสมมติเท่านั้น สถานะติดตามก่อนมาจากคำแนะนำของทีมรักษา"};
 function pageHeader(){
- if(page==="home")return;const h=app.querySelector("h1");if(!h)return;
+ if(page==="home"||page==="login")return;const h=app.querySelector("h1");if(!h)return;
  const c=PAGE_COLOR[page]||"#0A7F84";
  let wrap=h.closest(".page-intro");
  if(!wrap){wrap=document.createElement("div");wrap.className="page-intro";h.before(wrap);wrap.append(h);const nx=wrap.nextElementSibling;if(nx&&nx.matches("p.sub"))wrap.append(nx);}
@@ -875,12 +878,35 @@ ICONS.experts='<circle class="f" cx="12" cy="8" r="4"/><circle cx="12" cy="8" r=
 ICONS.contact='<path class="f" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/>';
 Object.assign(PAGE_COLOR,{risk:"#8E44AD",experts:"#2E6B8F",contact:"#06A36B"});
 Object.assign(PD_TIP,{risk:["thinking","ตอบตามจริง 6 ข้อ ผลนี้ช่วยบอกว่าควรตรวจน้ำตาลเร็วแค่ไหน"],experts:["app","ทีมนี้คอยดูแลทุกเมนูและคำแนะนำของมื้อพอดีครับ"],contact:["app","ทักมาได้ทุกช่องทาง ทาง LINE ตอบเร็วที่สุดครับ"]});
+
+/* ---------- login gate after intro + per-user stats ---------- */
+function startSession(email,target,msg){
+ const a=accounts[email];if(a){a.logins=(a.logins||0)+1;a.lastLogin=new Date().toISOString();a.loginDays=[...new Set([...(a.loginDays||[]),today()])].slice(-400);saveAccounts();}
+ write(sessKey,email);
+ try{sessionStorage.setItem("mp-flash",msg||"");sessionStorage.setItem("mp-splash","1");sessionStorage.setItem("mp-gate","1");if(checkoutItem)sessionStorage.setItem("mp-checkout",JSON.stringify(checkoutItem));}catch{}
+ ignoreHash="#"+(target==="settings"?"my-data":target||"home");location.hash=ignoreHash;location.reload();
+}
+function myStats(a){
+ const st=[["มื้อที่บันทึก",meals.length,"history"],["ผล BMI",bmiRows.length,"bmi"],["ค่าน้ำตาล",glucose.length,"glucose"],["ประเมินความเสี่ยง",riskRows.length,"risk"],["ผลตรวจ",results.length,"results"],["วันที่เข้าใช้",(a.loginDays||[]).length||1,"member"]];
+ return '<section class="card my-stats"><div class="ms-head">'+pdSay("tracking","นี่คือสถิติสุขภาพของคุณ"+html(a.name)+" บันทึกต่อเนื่องจะเห็นแนวโน้มชัดขึ้นครับ")+'</div><div class="ms-grid">'+st.map(([l,v,p])=>'<button type="button" class="ms-tile" data-page="'+p+'" style="--c:'+(PAGE_COLOR[p]||"#0A7F84")+'"><b>'+v+'</b><span>'+l+'</span></button>').join("")+'</div><p class="sub">สมาชิกตั้งแต่ '+html(thai(a.created))+(a.lastLogin?' · เข้าสู่ระบบล่าสุด '+html(thai(a.lastLogin.slice(0,10)))+' · ทั้งหมด '+(a.logins||1)+' ครั้ง':'')+' · ข้อมูลแยกตามบัญชีของคุณ</p></section>';
+}
+function loginGate(){
+ if(me())return storyHome();
+ return '<section class="gate-wrap"><div class="gate-side"><p class="kicker">ยินดีต้อนรับสู่มื้อพอดี</p><h1>เข้าสู่ระบบ<br>เพื่อบันทึกสถิติสุขภาพ</h1>'+pdSay("app","สมัครฟรีครับ ระบบจะเก็บ BMI มื้ออาหาร ค่าน้ำตาล และผลประเมินของคุณไว้ดูย้อนหลัง")+'<ul class="lock-perks"><li>บันทึกและดูแนวโน้มสุขภาพของตัวเอง</li><li>ดูเมนู Sugar Guard พร้อมราคาและโภชนาการ</li><li>ประเมินความเสี่ยงเบาหวาน</li><li>ข้อมูลแยกตามบัญชี ใช้ร่วมเครื่องกับคนในบ้านได้</li></ul></div><div class="gate-form">'+authForms()+'<button type="button" class="gate-later" data-page="home">ดูหน้าแรกก่อน ยังไม่เข้าสู่ระบบ ›</button></div></section>';
+}
+function maybeGate(){
+ let seen=false;try{seen=sessionStorage.getItem("mp-gate")==="1";sessionStorage.setItem("mp-gate","1");}catch{}
+ if(me()||seen)return;
+ if(!["home","login"].includes(page))afterAuth=page;
+ chosenPlan="free";authTab="signup";go("login");
+}
+function flash(){let m="";try{m=sessionStorage.getItem("mp-flash")||"";sessionStorage.removeItem("mp-flash");}catch{}if(!m)return;const t=document.createElement("div");t.className="toast";t.setAttribute("role","status");t.innerHTML='<img src="'+PD+'thanks.webp" alt=""><span>'+html(m)+'</span>';document.body.append(t);setTimeout(()=>t.classList.add("bye"),4200);setTimeout(()=>t.remove(),4800);}
 buildNav();
-const pages={energy:energyPage,glucose:glucosePage,home:storyHome,profile:memberPage,member:memberPage,checkout:checkoutPage,delivery,bowl,favorites,recipe,log,history,results:resultsPage,chat,report,family,future,settings,bmi:bmiPage,about:aboutPage,shop:shopPage,risk:riskPage,experts:expertsPage,contact:contactPage};
+const pages={energy:energyPage,glucose:glucosePage,home:storyHome,profile:memberPage,member:memberPage,checkout:checkoutPage,delivery,bowl,favorites,recipe,log,history,results:resultsPage,chat,report,family,future,settings,bmi:bmiPage,about:aboutPage,shop:shopPage,risk:riskPage,experts:expertsPage,contact:contactPage,login:loginGate};
 function render(){
  const active=["recipe","log"].includes(page)?"favorites":page==="profile"||page==="checkout"?"member":page;
  document.querySelectorAll("nav button").forEach(b=>{if(b.dataset.page===active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
- clearTimeout(promoTimer);const locked=!!LOCK[page]&&!me();app.innerHTML=locked?lockPage(page):pages[page]();memberMsg="";updateAcct();if(app.querySelector("#promo"))startPromo();pageBadge();if(!locked&&page==="glucose"){drawGlucose();const fig=app.querySelector("#g-fig");gObserver?.disconnect();if(fig&&window.ResizeObserver){gObserver=new ResizeObserver(()=>drawGlucose());gObserver.observe(fig);}}
+ document.body.classList.toggle("gate-on",page==="login"&&!me());clearTimeout(promoTimer);const locked=!!LOCK[page]&&!me();app.innerHTML=locked?lockPage(page):pages[page]();memberMsg="";updateAcct();if(app.querySelector("#promo"))startPromo();pageBadge();if(!locked&&page==="glucose"){drawGlucose();const fig=app.querySelector("#g-fig");gObserver?.disconnect();if(fig&&window.ResizeObserver){gObserver=new ResizeObserver(()=>drawGlucose());gObserver.observe(fig);}}
  if(!locked&&page==="results")updateMeasurement();
  if(!locked&&page==="bowl"){renderPickList();showBowl();showGoalMatches();}
  if(!locked&&page==="delivery")showDeliveryTotal();
@@ -936,7 +962,7 @@ function remove(kind,id){
 function clearAll(){
  modal("ลบข้อมูลทั้งหมดหรือไม่","ประวัติมื้อ ผลตรวจ การยินยอม และข้อมูลเดโมที่เปิดอยู่จะถูกลบ","ลบข้อมูลทั้งหมด",()=>{
   let ok=true;
-  for(const key of [...Object.values(keys),riskKey,"mue-pordee-contact-v1",shopKey,"mue-pordee-b2b-v1",profileKey,bmiKey,cartKey,energyKey,glucoseKey,acctKey,sessKey,"sugar-guard-meal-picks-v1",keys.meals.replace("v2","v1"),keys.results.replace("v2","v1")])try{localStorage.removeItem(key);}catch{ok=false;}
+  for(const key of [...Object.values(keys),riskKey,"mue-pordee-contact-v1",shopKey,"mue-pordee-b2b-v1",profileKey,bmiKey,cartKey,energyKey,glucoseKey,acctKey,sessKey,"sugar-guard-meal-picks-v1",keys.meals.replace("v2","v1"),keys.results.replace("v2","v1")])try{localStorage.removeItem(scoped(key));}catch{ok=false;}
   meals=[];results=[];bmiRows=[];energy=null;glucose=[];accounts={};session=null;checkoutItem=null;updateAcct();bmiShown=null;cart=[];updateCartBadge();shopCart={};shopMsg="";riskRows=[];riskShown=null;consent=false;attachments={meals:[],results:[]};messages=[];plan=[];checked.clear();range=null;
   announce(ok?"ลบข้อมูลทั้งหมดแล้ว":"ล้างข้อมูลบนหน้านี้แล้ว แต่เบราว์เซอร์ไม่อนุญาตให้ลบข้อมูลที่เก็บไว้");
  });
@@ -1001,7 +1027,7 @@ document.addEventListener("click",event=>{
   case "clear-picks":mealPicks={};saveMealPicks();renderPickList();renderCalc();app.querySelector("#pick-search")?.focus();break;
   case "bowl-cart":{const s=bowlState();let n=0;if(s.ready){const key="bowl:"+bst.bar+":"+s.sel.map(r=>r.i+"x"+r.q).join("-");addToCart({key,label:(bst.bar==="Poke"?"โปเกโบวล์":"สลัด")+" · "+s.sel.map(r=>r.th+(r.q!==1?" ×"+qs(r.q):"")).join(" / "),unit:s.price,qty:bst.n});n++;}for(const x of s.extras.filter(x=>x.orderable)){addToCart({key:"dish:"+x.id,label:x.name,unit:x.price,qty:x.q});n++;}const skipped=s.extras.filter(x=>!x.orderable).length;bst.msg="ใส่ตะกร้าแล้ว "+n+" รายการ"+(skipped?" · สูตรทำเอง "+skipped+" รายการไม่ได้ใส่":"")+" "+goBtn("ไปที่ตะกร้า","delivery");showBowl();app.querySelector('#btotal .status button')?.focus();break;}
   case "breset":bst.sel.clear();bst.q={};bst.msg="";mealPicks={};saveMealPicks();render();focus("h1");break;
-  case "logout":session=null;write(sessKey,null);checkoutItem=null;authTab="login";updateAcct();go("member");break;
+  case "logout":write(sessKey,null);try{sessionStorage.setItem("mp-flash","ออกจากระบบแล้ว");sessionStorage.setItem("mp-gate","1");}catch{}ignoreHash="#home";location.hash="#home";location.reload();break;
   case "cancel-renew":modal("ยกเลิกการต่ออายุหรือไม่","สิทธิ์สมาชิกยังใช้ได้จนถึง "+thai(me().membership.renew)+" หลังจากนั้นจะเปลี่ยนเป็นแพ็กเกจทั่วไป","ยกเลิกการต่ออายุ",()=>{me().membership.autoRenew=false;saveAccounts();memberMsg="ยกเลิกการต่ออายุแล้ว ใช้สิทธิ์ได้ถึง "+thai(me().membership.renew);render();focus("h1");});break;
   case "resume-renew":me().membership.autoRenew=true;saveAccounts();memberMsg="เปิดต่ออายุอัตโนมัติแล้ว";render();focus("h1");break;
   case "cgm-received":{const a=me();if(!a?.cgm)break;a.cgm.status="received";saveAccounts();memberMsg="ยืนยันได้รับเครื่อง CGM แล้ว";render();focus(".notice.success");break;}
@@ -1124,9 +1150,9 @@ app.addEventListener("submit",event=>{
   if(accounts[email]){announce("อีเมลนี้สมัครแล้ว ลองเข้าสู่ระบบ");return;}
   hashPw(email,pw).then(h=>{
    accounts[email]={no:memberNo(),name:name.slice(0,60),email,phone:String(data.get("phone")||"").trim().slice(0,20),pw:h,age,conditions:data.getAll("conditions").filter(g=>groups.includes(g)),care:String(data.get("care")||"").trim().slice(0,500),created:today(),membership:{plan:"free"},feePaid:false,payments:[],bookings:[],singles:0};
-   session=email;saveAccounts();write(sessKey,session);chosenPlan=null;
-   if(planId!=="free"&&PLANS.some(p=>p.id===planId)){checkoutItem={type:"plan",plan:planId,cycle};go("checkout");}
-   else if(afterAuth){const t=afterAuth;afterAuth=null;status="สมัครสมาชิกเรียบร้อย ยินดีต้อนรับครับ";go(t);}else{memberMsg="สมัครสมาชิกเรียบร้อย เลขสมาชิก "+accounts[email].no;go("member");}
+   saveAccounts();chosenPlan=null;
+   if(planId!=="free"&&PLANS.some(p=>p.id===planId)){checkoutItem={type:"plan",plan:planId,cycle};startSession(email,"checkout","สมัครสมาชิกเรียบร้อย เลขสมาชิก "+accounts[email].no);}
+   else{const t=afterAuth||"member";afterAuth=null;startSession(email,t,"สมัครสมาชิกเรียบร้อย เลขสมาชิก "+accounts[email].no+" ระบบเริ่มบันทึกสถิติของคุณแล้ว");}
   });
   return;
  }
@@ -1134,9 +1160,8 @@ app.addEventListener("submit",event=>{
   const email=String(data.get("email")||"").trim().toLowerCase(),pw=String(data.get("pw")||""),a=accounts[email];
   hashPw(email,pw).then(h=>{
    if(!a||a.pw!==h){announce("อีเมลหรือรหัสผ่านไม่ถูกต้อง");return;}
-   session=email;write(sessKey,session);
-   if(chosenPlan&&chosenPlan!=="free"&&!membership(a).active){checkoutItem={type:"plan",plan:chosenPlan,cycle};chosenPlan=null;go("checkout");}
-   else if(afterAuth){const t=afterAuth;afterAuth=null;go(t);}else{memberMsg="เข้าสู่ระบบแล้ว";go("member");}
+   if(chosenPlan&&chosenPlan!=="free"&&!membership(a).active){checkoutItem={type:"plan",plan:chosenPlan,cycle};chosenPlan=null;startSession(email,"checkout","เข้าสู่ระบบแล้ว");}
+   else{const t=afterAuth||"member";afterAuth=null;startSession(email,t,"ยินดีต้อนรับกลับ คุณ"+a.name);}
   });
   return;
  }
@@ -1224,13 +1249,15 @@ app.addEventListener("submit",event=>{
   plan=Array.from({length:Number(data.get("days"))},(_,i)=>data.get("day"+i)).filter(id=>Object.hasOwn(recipes,id));checked.clear();render();focus("section h2");
  }
 });
+try{const c=JSON.parse(sessionStorage.getItem("mp-checkout")||"null");sessionStorage.removeItem("mp-checkout");if(c&&me())checkoutItem=c;}catch{}
 fromHash();
-render();updateCartBadge();
+render();updateCartBadge();flash();
+if(!document.getElementById("splash"))maybeGate();
 
 /* ---------- intro splash ---------- */
 (function(){
  const sp=document.getElementById("splash");if(!sp)return;
- const done=()=>{if(sp.classList.contains("out"))return;try{sessionStorage.setItem("mp-splash","1");}catch{}sp.classList.add("out");document.documentElement.classList.remove("splash-on");setTimeout(()=>{sp.remove();document.querySelector("#app h1")?.focus?.({preventScroll:true});},950);};
+ const done=()=>{if(sp.classList.contains("out"))return;try{sessionStorage.setItem("mp-splash","1");}catch{}sp.classList.add("out");document.documentElement.classList.remove("splash-on");setTimeout(()=>{sp.remove();maybeGate();document.querySelector("#app h1")?.focus?.({preventScroll:true});},950);};
  document.getElementById("sp-skip")?.addEventListener("click",done);
  document.getElementById("sp-go")?.addEventListener("click",done);
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("splash"))done();});
