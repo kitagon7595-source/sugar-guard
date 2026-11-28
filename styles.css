@@ -667,3 +667,13 @@ header nav .nav{font-size:clamp(.78rem,1.5vw,1rem);font-weight:700}
  .mp-promo .retro-shade{background:linear-gradient(150deg,rgba(9,31,24,.98) 12%,rgba(9,31,24,.82) 65%,rgba(9,31,24,.62))}
  .mp-promo .mp-ad-image{max-height:145px;width:auto;max-width:75%;align-self:center}
 }
+
+/* Nong Pordee stands in the page composition, with a separate contact shadow. */
+.mp-mascot-stage{position:relative;width:100%;display:grid;place-items:center;isolation:isolate}
+.mp-mascot-stage::after{content:"";position:absolute;bottom:2%;width:53%;height:9%;border-radius:50%;background:radial-gradient(ellipse,#203b3450,transparent 70%);z-index:-1}
+.mp-hero figure .mp-mascot-stage img,.mp-promo .mp-mascot-stage img{width:auto;max-width:100%;height:clamp(206px,31vw,325px);object-fit:contain;border-radius:0;box-shadow:none;transform-origin:50% 98%;animation:mp-mascot-greet 2.2s ease-in-out 2 both}
+.mp-promo .mp-mascot-stage img{height:clamp(135px,24vw,250px)}
+.mp-promo .scene:not(.on) .mp-mascot-stage img{animation:none}
+@keyframes mp-mascot-greet{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-7px) rotate(-3deg)}62%{transform:translateY(-5px) rotate(2deg)}}
+@media(max-width:650px){.mp-promo .mp-mascot-stage img{height:145px}}
+@media(prefers-reduced-motion:reduce){.mp-hero figure .mp-mascot-stage img,.mp-promo .mp-mascot-stage img{animation:none}}
