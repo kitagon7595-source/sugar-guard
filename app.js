@@ -896,7 +896,7 @@ function loginGate(){
 }
 function maybeGate(){
  let seen=false;try{seen=sessionStorage.getItem("mp-gate")==="1";sessionStorage.setItem("mp-gate","1");}catch{}
- if(me()||seen)return;
+ if(me()||seen||page==="admin")return;
  if(!["home","login"].includes(page))afterAuth=page;
  chosenPlan="free";authTab="signup";go("login");
 }
