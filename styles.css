@@ -963,3 +963,21 @@ body.gate-on main{padding-top:24px}
 .adm-table table{width:100%;border-collapse:collapse;font-size:15px;min-width:640px}
 .adm-table th{text-align:left;font:600 14px Prompt,sans-serif;color:#3B5355;padding:10px 8px;border-bottom:2px solid #E7DCB8}
 .adm-table td{padding:10px 8px;border-bottom:1px solid #F0E8D2}
+/* ===== affiliate → knowledge ===== */
+.know-tips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:4px 0 18px}
+.kt{display:grid;gap:2px;padding:14px;border-radius:18px;background:#F4F8EE;border:1px solid #D9E6CC}
+.kt span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#24543A;color:#FFF7D5;font:700 15px Prompt,sans-serif}
+.kt b{font-size:17px;color:#24393B}.kt small{font-size:14.5px;color:#3B5355}
+@media (max-width:860px){.know-tips{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.aff-grid{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.aff-top{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:start}
+.aff-top h3{margin:2px 0 2px}.aff-lead{margin:0;color:#24543A;font-weight:600}
+.aff-what{margin:10px 0}.aff-what b{display:inline-block;margin-right:6px;padding:0 10px;border-radius:99px;background:#E6F4F1;color:#0A7F84;font:600 13px/1.8 Prompt,sans-serif}
+.aff-nums{display:grid;gap:6px;margin:0 0 10px;padding:12px;border-radius:14px;background:#FFF8E4;border:1px solid #F0DDA6}
+.aff-nums div{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.aff-nums dt{font-size:15px;color:#3B5355}.aff-nums dd{margin:0;font:600 15.5px Prompt,sans-serif;color:#0D4448}
+.aff-more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:600 16px Prompt,sans-serif;color:#0A7F84}
+.aff-more h4{margin:8px 0 4px;font-size:16px}.aff-more ol,.aff-more ul{margin:0 0 6px;padding-left:22px;display:grid;gap:4px}.aff-more li{font-size:16px}
+.aff-buy{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:10px;padding-top:10px;border-top:1px dashed #E2D6B2;font-size:14px;color:#5B6E70}
+.aff-buy a{color:#0A7F84;font-weight:600;text-decoration:underline;min-height:36px;display:inline-flex;align-items:center}
+.aff-note{margin-top:14px}
