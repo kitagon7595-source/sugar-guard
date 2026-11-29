@@ -581,7 +581,7 @@ const ico=k=>'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[k
 const FEATURES=[
  ["ดูแลสุขภาพ","Care",[["member","สมาชิก","แพ็กเกจ นัดหมาย ข้อมูลสุขภาพ"],["chat","ปรึกษานักกำหนดอาหาร","แชทหรือวิดีโอคอลกับทีม"],["bmi","ดัชนีมวลกาย","BMI รอบเอว และแนวโน้ม"],["energy","พลังงานต่อวัน","คำนวณแคลอรีและแบ่งต่อมื้อ"],["glucose","บันทึกน้ำตาล","เจาะปลายนิ้วหรือ CGM พร้อมสรุปเวลาในช่วง"],["risk","ความเสี่ยงเบาหวาน","แบบประเมิน 6 ข้อ"],["results","ผลตรวจ","บันทึกค่าเลือดและสิ่งที่ต้องติดตาม"],["report","รายงานพบแพทย์","สรุปมื้อและผลตรวจตามช่วงวันที่"]]],
  ["อาหาร","Food",[["favorites","เมนูอาหาร","43 เมนู พร้อมสูตรทีละขั้น"],["bowl","Bowl Builder","จัดโบวล์ รู้แคลทันที"],["delivery","SUN FUEL เดลิเวอรี","สั่งมื้อพร้อมกิน"],["family","แผนเมนูครอบครัว","วางเมนู 3–7 วัน และรายการซื้อของ"]]],
- ["มื้อพอดี","Mue-PorDee",[["about","รู้จักมื้อพอดี","แนวคิด บริการ ทีม และน้องพอดี"],["shop","ร้านน้องพอดี","สินค้าแบรนด์และของแนะนำ"],["experts","ผู้เชี่ยวชาญและพันธมิตร","นักกำหนดอาหาร แพทย์ เชฟ"],["contact","ติดต่อเรา","LINE Facebook โทรศัพท์"]]],
+ ["มื้อพอดี","Mue-PorDee",[["about","รู้จักมื้อพอดี","แนวคิด บริการ ทีม และน้องพอดี"],["shop","ร้านน้องพอดี","สินค้าแบรนด์และของแนะนำ"],["experts","ผู้เชี่ยวชาญและพันธมิตร","นักกำหนดอาหาร แพทย์ เชฟ"],["contact","ติดต่อเรา","LINE Facebook โทรศัพท์"],["refs","แหล่งอ้างอิง","ที่มาของเกณฑ์และข้อมูล"]]],
  ["บันทึกและตั้งค่า","Log",[["history","ประวัติมื้อ","ดูและแก้มื้อที่บันทึก"],["future","ฟีเจอร์ที่กำลังมา","ถ่ายรูปจาน สแกนบาร์โค้ด"],["settings","ตั้งค่าและข้อมูล","จัดการข้อมูลในเบราว์เซอร์"]]]
 ];
 function featureGrid(){
@@ -815,7 +815,7 @@ function shopPage(){
  +'<div class="grid catalog">'+list.map(p=>'<article class="card menu-card shop-card"><div class="ph-wrap'+(p.cut?' pd-prod':'')+'"><img class="food-photo" src="'+p.img+'" alt="" loading="lazy">'+(p.tag?'<span class="order-pill">'+p.tag+'</span>':'')+'</div><div class="menu-body"><h3>'+p.name+'</h3><p class="menu-price">'+baht(p.price)+' <small>ราคาทดลอง</small></p><p class="sub">'+p.desc+'</p>'+btn((shopCart[p.id]?"เพิ่มอีก ("+shopCart[p.id]+")":"ใส่ตะกร้า"),'data-shop-add="'+p.id+'" aria-label="ใส่ตะกร้า '+p.name+'"',"primary")+'</div></article>').join("")+'</div></section>'
  +'<section class="shop-sec aff"><div class="shop-sec-head"><span class="pd-fig">'+pdImg("tips")+'</span><div><p class="kicker">น้องพอดีชวนรู้</p><h2>ความรู้คู่เครื่องวัดสุขภาพ</h2><p class="sub">รู้จักเครื่องมือก่อนตัดสินใจ ใช้ให้ถูกวิธีจึงได้ค่าที่เชื่อถือได้ มื้อพอดีไม่ได้ผลิตสินค้ากลุ่มนี้ หากสนใจมีลิงก์ร้านพันธมิตรท้ายแต่ละหัวข้อ</p></div></div>'
  +'<div class="know-tips">'+[["วัดเวลาเดิมทุกครั้ง","ค่าจะเทียบกันได้ เห็นแนวโน้มชัด"],["จดหรือบันทึกในแอป","พกไปให้แพทย์ดูทุกครั้งที่นัด"],["ดูแนวโน้ม ไม่ตกใจค่าเดียว","ค่าแกว่งได้ตามอาหาร การนอน ความเครียด"],["ค่าผิดปกติซ้ำ ๆ","ปรึกษาแพทย์หรือนักกำหนดอาหาร"]].map(([t,d],i)=>'<div class="kt"><span>'+(i+1)+'</span><b>'+t+'</b><small>'+d+'</small></div>').join("")+'</div>'
- +'<div class="aff-grid">'+AFF.map(affCard).join("")+'</div><p class="sub aff-note">ข้อมูลเพื่อความรู้ทั่วไป อ้างอิงแนวทางของสมาคมเบาหวาน องค์การอนามัยโลก และเกณฑ์สำหรับคนเอเชีย ไม่ใช่คำแนะนำทางการแพทย์เฉพาะบุคคล เป้าหมายของแต่ละคนอาจต่างกัน ปรึกษาแพทย์หรือเภสัชกรก่อนเลือกใช้ · ลิงก์ร้านค้าเป็นลิงก์พันธมิตร มื้อพอดีอาจได้รับค่าคอมมิชชัน</p></section>'
+ +'<div class="aff-grid">'+AFF.map(affCard).join("")+'</div><p class="sub aff-note">ข้อมูลเพื่อความรู้ทั่วไป อ้างอิงแนวทางของสมาคมเบาหวาน องค์การอนามัยโลก และเกณฑ์สำหรับคนเอเชีย ไม่ใช่คำแนะนำทางการแพทย์เฉพาะบุคคล เป้าหมายของแต่ละคนอาจต่างกัน ปรึกษาแพทย์หรือเภสัชกรก่อนเลือกใช้ · ลิงก์ร้านค้าเป็นลิงก์พันธมิตร มื้อพอดีอาจได้รับค่าคอมมิชชัน '+goBtn("ดูแหล่งอ้างอิง","refs","link")+'</p></section>'
  +'<section class="card pd-cross"><span class="pd-fig">'+pdImg("sugar-ok")+'</span><div><h2>อยากเห็นน้ำตาลทั้งวัน?</h2><p class="sub">แพ็กเกจ Care CGM มีเครื่องวัดน้ำตาลต่อเนื่องส่งถึงบ้าน พร้อมนักกำหนดอาหารอ่านกราฟให้</p>'+goBtn("ดูแพ็กเกจ CGM","member","primary")+'</div></section>';
 }
 let pdLine=0;
@@ -871,22 +871,53 @@ function riskPage(){
  +(riskRows.length>1?'<section class="card"><h2>ผลที่ผ่านมา</h2>'+riskRows.slice(0,6).map(r=>'<article class="record"><strong>'+html(thai(r.date))+' · คะแนน '+r.score+'/17</strong><p>'+riskLevel(r.score)[1]+'</p></article>').join("")+'</section>':'')+'</div></div>';
 }
 function riskLevel(s){return s<=2?["low","ความเสี่ยงต่ำ","#2E7D32","sugar-ok","ดูแลแบบนี้ต่อไป กินผักครึ่งจาน ขยับร่างกายสม่ำเสมอ และประเมินซ้ำทุก 3 ปี"]:s<=5?["mid","ความเสี่ยงปานกลาง","#C98A00","active","ควบคุมน้ำหนักและรอบเอว ออกกำลังกายสัปดาห์ละ 150 นาที และประเมินซ้ำทุก 1–3 ปี"]:s<=8?["high","ความเสี่ยงสูง","#E0632C","tips","ควรตรวจระดับน้ำตาลในเลือดที่สถานพยาบาล และปรับอาหารกับนักกำหนดอาหาร ประเมินซ้ำทุก 1 ปี"]:["vhigh","ความเสี่ยงสูงมาก","#C62828","app","ควรตรวจระดับน้ำตาลในเลือดโดยเร็ว และพบแพทย์เพื่อวางแผนดูแล นักกำหนดอาหารช่วยจัดมื้อได้"];}
-function riskResult(r){const L=riskLevel(r.score);return '<section class="card risk-res" style="--c:'+L[2]+'"><p class="sub">ผลวันที่ '+html(thai(r.date))+'</p><p class="risk-num"><b>'+r.score+'</b>/17 <span class="bmi-band" style="background:'+L[2]+'">'+L[1]+'</span></p><div class="risk-bar"><i style="width:'+(r.score/17*100)+'%"></i></div>'+pdSay(L[3],L[4],L[0]==="low"?"good":"")+'<div class="actions big">'+goBtn("ปรึกษานักกำหนดอาหาร","chat","primary")+goBtn("ดูเมนู Sugar Guard","favorites")+'</div><p class="sub">อ้างอิงแบบประเมิน Thai Diabetes Risk Score ใช้คัดกรองเบื้องต้น ไม่ใช่การวินิจฉัย</p></section>';}
+function riskResult(r){const L=riskLevel(r.score);return '<section class="card risk-res" style="--c:'+L[2]+'"><p class="sub">ผลวันที่ '+html(thai(r.date))+'</p><p class="risk-num"><b>'+r.score+'</b>/17 <span class="bmi-band" style="background:'+L[2]+'">'+L[1]+'</span></p><div class="risk-bar"><i style="width:'+(r.score/17*100)+'%"></i></div>'+pdSay(L[3],L[4],L[0]==="low"?"good":"")+'<div class="actions big">'+goBtn("ปรึกษานักกำหนดอาหาร","chat","primary")+goBtn("ดูเมนู Sugar Guard","favorites")+'</div><p class="sub">อ้างอิงแบบประเมิน Thai Diabetes Risk Score ใช้คัดกรองเบื้องต้น ไม่ใช่การวินิจฉัย '+goBtn("แหล่งอ้างอิง","refs","link")+'</p></section>';}
 /* experts & partners (assumed data) */
 const EXPERTS=[
- ["อ.","นักกำหนดอาหารวิชาชีพ อรอุมา (สมมติ)","นักกำหนดอาหารวิชาชีพ (CDT) · ประสบการณ์ 12 ปี","โภชนบำบัดเบาหวานและไตเรื้อรัง","#0A7F84"],
- ["ณ.","นักกำหนดอาหาร ณัฐวุฒิ (สมมติ)","นักกำหนดอาหารวิชาชีพ (CDT) · ประสบการณ์ 8 ปี","ควบคุมน้ำหนักและรอบเอว วัยทำงาน","#4E8A2E"],
- ["พ.","พญ. พิมพ์ชนก (สมมติ)","แพทย์อายุรกรรม ต่อมไร้ท่อ · ที่ปรึกษาทางการแพทย์","ทบทวนเนื้อหาและเกณฑ์คัดกรอง","#C2185B"],
- ["ศ.","ศิริพร (สมมติ)","ผู้ให้ความรู้โรคเบาหวาน (Diabetes Educator)","การใช้เครื่องวัดน้ำตาลและ CGM","#4A6FD1"],
- ["ช.","ทีมเชฟ SUN Fuel Kitchen","เชฟและทีมครัวอาหารสุขภาพ","พัฒนาสูตร Sugar Guard ชั่ง ตวง วัดทุกจาน","#E0632C"]
+ {ini:"อ.",name:"นักกำหนดอาหาร อรอุมา (ตัวอย่าง)",role:"นักกำหนดอาหาร · ประสบการณ์ 12 ปี",focus:"โภชนบำบัดเบาหวานและโรคไตเรื้อรัง",lic:"ใบอนุญาตผู้ประกอบโรคศิลปะ สาขาการกำหนดอาหาร เลขที่ ……",verify:"กองการประกอบโรคศิลปะ กรมสนับสนุนบริการสุขภาพ",c:"#0A7F84"},
+ {ini:"ณ.",name:"นักกำหนดอาหาร ณัฐวุฒิ (ตัวอย่าง)",role:"นักกำหนดอาหาร · ประสบการณ์ 8 ปี",focus:"ควบคุมน้ำหนักและรอบเอว วัยทำงาน",lic:"ใบอนุญาตผู้ประกอบโรคศิลปะ สาขาการกำหนดอาหาร เลขที่ ……",verify:"กองการประกอบโรคศิลปะ กรมสนับสนุนบริการสุขภาพ",c:"#4E8A2E"},
+ {ini:"พ.",name:"พญ. พิมพ์ชนก (ตัวอย่าง)",role:"อายุรแพทย์ ต่อมไร้ท่อและเมแทบอลิซึม · ที่ปรึกษาทางการแพทย์",focus:"ทบทวนเนื้อหาและเกณฑ์คัดกรอง",lic:"ใบอนุญาตประกอบวิชาชีพเวชกรรม ว. ……",verify:"แพทยสภา",c:"#C2185B"},
+ {ini:"ศ.",name:"ศิริพร (ตัวอย่าง)",role:"พยาบาลผู้ให้ความรู้โรคเบาหวาน",focus:"การใช้เครื่องวัดน้ำตาลและ CGM",lic:"ใบอนุญาตประกอบวิชาชีพการพยาบาล เลขที่ ……",verify:"สภาการพยาบาล",c:"#4A6FD1"},
+ {ini:"ช.",name:"ทีมเชฟ SUN Fuel Kitchen",role:"เชฟและทีมครัวอาหารสุขภาพ",focus:"พัฒนาสูตร Sugar Guard ชั่ง ตวง วัดทุกจาน",lic:"เชฟไม่มีใบอนุญาตวิชาชีพ อ้างอิงประสบการณ์ ตำแหน่ง และใบรับรองด้านสุขาภิบาลอาหาร",verify:"ครัว SUN Fuel Kitchen",c:"#E0632C"}
 ];
-const PARTNERS=[["คลินิกเบาหวานและต่อมไร้ท่อ","เครือข่ายคลินิกเฉพาะทาง 12 แห่ง (สมมติ)"],["โรงพยาบาลพันธมิตร","ส่งต่อผู้ป่วยและตรวจสุขภาพ (สมมติ)"],["ร้านขายยาพันธมิตร","จุดรับเครื่องวัดและคำแนะนำเภสัชกร (สมมติ)"],["บริษัทประกันสุขภาพ","โปรแกรม Corporate Wellness (สมมติ)"],["SUN Fuel Kitchen","ครัวต้นทางของเมนูมื้อพอดีและ Sugar Guard"],["สมาคมวิชาชีพด้านโภชนาการ","มาตรฐานการให้คำปรึกษา (สมมติ)"]];
+const PARTNERS=[["คลินิกเบาหวานและต่อมไร้ท่อ","เครือข่ายคลินิกเฉพาะทาง","รอเจรจา"],["โรงพยาบาลพันธมิตร","ส่งต่อผู้ป่วยและตรวจสุขภาพ","รอเจรจา"],["ร้านขายยาพันธมิตร","จุดรับเครื่องวัดและคำแนะนำเภสัชกร","รอเจรจา"],["บริษัทประกันสุขภาพ","โปรแกรม Corporate Wellness","รอเจรจา"],["SUN Fuel Kitchen","ครัวต้นทางของเมนูมื้อพอดีและ Sugar Guard","ธุรกิจต้นทาง"],["สมาคมวิชาชีพด้านโภชนาการ","มาตรฐานการให้คำปรึกษา","รอเจรจา"]];
+const REFS=[
+ ["การรับรองวิชาชีพ",[
+  ["พระราชกฤษฎีกากำหนดให้สาขาการกำหนดอาหารเป็นสาขาการประกอบโรคศิลปะ พ.ศ. 2563","ฐานทางกฎหมายของวิชาชีพนักกำหนดอาหาร"],
+  ["กองการประกอบโรคศิลปะ กรมสนับสนุนบริการสุขภาพ กระทรวงสาธารณสุข","ตรวจสอบใบอนุญาตผู้ประกอบโรคศิลปะ สาขาการกำหนดอาหาร","https://mrd.hss.moph.go.th"],
+  ["แพทยสภา","ตรวจสอบใบอนุญาตประกอบวิชาชีพเวชกรรมของแพทย์","https://www.tmc.or.th"],
+  ["สภาการพยาบาล","ตรวจสอบใบอนุญาตประกอบวิชาชีพการพยาบาล","https://www.tnmc.or.th"]]],
+ ["แนวทางการดูแลเบาหวานและโภชนาการ",[
+  ["สมาคมโรคเบาหวานแห่งประเทศไทย · แนวทางเวชปฏิบัติสำหรับโรคเบาหวาน","เป้าหมายระดับน้ำตาลและแนวทางดูแลผู้ป่วยในประเทศไทย","https://www.dmthai.org"],
+  ["American Diabetes Association · Standards of Care in Diabetes","เป้าหมายน้ำตาลก่อนและหลังอาหาร และภาวะน้ำตาลต่ำ","https://diabetesjournals.org/care"],
+  ["World Health Organization · Guideline: Sugars intake for adults and children (2015)","คำแนะนำปริมาณน้ำตาลที่เติม"],
+  ["World Health Organization · Guideline: Sodium intake for adults and children (2012)","คำแนะนำโซเดียมไม่เกิน 2,000 มก. ต่อวัน"],
+  ["สมาคมความดันโลหิตสูงแห่งประเทศไทย · แนวทางการรักษาโรคความดันโลหิตสูง","เกณฑ์ความดันที่วัดเองที่บ้าน"]]],
+ ["เกณฑ์คัดกรองที่ใช้ในแอป",[
+  ["Aekplakorn W, et al. A risk score for predicting incident diabetes in the Thai population. Diabetes Care. 2006","แบบประเมินความเสี่ยงเบาหวาน 6 ข้อ (Thai Diabetes Risk Score)"],
+  ["WHO Expert Consultation. Appropriate body-mass index for Asian populations. The Lancet. 2004","เกณฑ์ BMI สำหรับคนเอเชีย"],
+  ["International Diabetes Federation · เกณฑ์รอบเอวสำหรับคนเอเชีย","ชายไม่เกิน 90 ซม. หญิงไม่เกิน 80 ซม."],
+  ["ISO 15197:2013","มาตรฐานความแม่นยำของเครื่องวัดน้ำตาลปลายนิ้ว"]]],
+ ["ข้อมูลโภชนาการอาหาร",[
+  ["ตารางแสดงคุณค่าทางโภชนาการของอาหารไทย · กรมอนามัย กระทรวงสาธารณสุข","ค่าพลังงานและสารอาหารของอาหารไทย"],
+  ["สถาบันโภชนาการ มหาวิทยาลัยมหิดล","ข้อมูลองค์ประกอบอาหารและโปรแกรมคำนวณสารอาหาร"],
+  ["สูตรมาตรฐาน SUN Fuel Kitchen","ปริมาณวัตถุดิบต่อจานของเมนู SUN Fuel และ Sugar Guard"]]],
+ ["กฎหมายที่เกี่ยวข้อง",[
+  ["พระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562","การขอความยินยอมเก็บข้อมูลสุขภาพ และการแสดงชื่อหรือรูปผู้เชี่ยวชาญ"],
+  ["พระราชบัญญัติการประกอบโรคศิลปะ พ.ศ. 2542","การใช้ตำแหน่งและการให้บริการของผู้ประกอบโรคศิลปะ"]]]
+];
 function expertsPage(){
  return '<div class="page-intro"><h1>ทีมผู้เชี่ยวชาญและพันธมิตร</h1><p class="sub">ทุกเมนูและคำแนะนำของมื้อพอดีผ่านการดูแลโดยนักกำหนดอาหาร แพทย์ และเชฟ</p></div>'
- +'<p class="notice">ข้อมูลบุคคลและพันธมิตรในหน้านี้เป็นสมมติฐานที่สร้างโดย AI เพื่อการนำเสนอโครงการ จะเปลี่ยนเป็นข้อมูลจริงเมื่อมีข้อตกลง</p>'
- +'<section class="story"><h2>นักกำหนดอาหารและผู้เชี่ยวชาญ</h2><div class="exp-grid">'+EXPERTS.map(([ini,name,role,focus,c])=>'<article class="card exp" style="--c:'+c+'"><span class="exp-av" aria-hidden="true">'+ini+'</span><h3>'+name+'</h3><p class="exp-role">'+role+'</p><p class="sub">ดูแลด้าน: '+focus+'</p></article>').join("")+'</div><div class="actions big">'+goBtn("นัดปรึกษานักกำหนดอาหาร","chat","primary")+'</div></section>'
- +'<section class="story"><h2>เครือข่ายพันธมิตร</h2><div class="pd-seg">'+PARTNERS.map(([t,d],i)=>'<article class="card"><span class="pd-num">'+(i+1)+'</span><h3>'+t+'</h3><p class="sub">'+d+'</p></article>').join("")+'</div></section>'
- +'<section class="card pd-cross"><span class="pd-fig">'+pdImg("app")+'</span><div><h2>มั่นใจได้ทุกมื้อ</h2><p>สูตร Sugar Guard ทุกจานชั่งตวงโดยทีมเชฟ ตรวจค่าโภชนาการโดยนักกำหนดอาหาร และใช้เกณฑ์คัดกรองที่อ้างอิงได้</p>'+goBtn("ดูเมนู Sugar Guard","favorites","primary")+'</div></section>';
+ +'<p class="notice">ข้อมูลอ้างอิง: รายชื่อในหน้านี้เป็นตัวอย่างเพื่อการนำเสนอโครงการ เมื่อได้ผู้เชี่ยวชาญจริงจะแสดงชื่อจริงและเลขใบอนุญาตที่ตรวจสอบได้ ภายใต้ความยินยอมของเจ้าของข้อมูล</p>'
+ +'<section class="story"><h2>นักกำหนดอาหารและผู้เชี่ยวชาญ</h2><div class="exp-grid">'+EXPERTS.map(e=>'<article class="card exp" style="--c:'+e.c+'"><span class="exp-av" aria-hidden="true">'+e.ini+'</span><h3>'+e.name+'</h3><p class="exp-role">'+e.role+'</p><p class="sub">ดูแลด้าน: '+e.focus+'</p><dl class="exp-lic"><div><dt>ใบอนุญาต</dt><dd>'+e.lic+'</dd></div><div><dt>ตรวจสอบได้ที่</dt><dd>'+e.verify+'</dd></div></dl><span class="ref-tag">ข้อมูลอ้างอิง</span></article>').join("")+'</div><div class="actions big">'+goBtn("นัดปรึกษานักกำหนดอาหาร","chat","primary")+goBtn("ดูแหล่งอ้างอิงทั้งหมด","refs")+'</div></section>'
+ +'<section class="story"><h2>เครือข่ายพันธมิตร</h2><div class="pd-seg">'+PARTNERS.map(([t,d,st],i)=>'<article class="card"><span class="pd-num">'+(i+1)+'</span><h3>'+t+'</h3><p class="sub">'+d+'</p><span class="ref-tag'+(st==="ธุรกิจต้นทาง"?' ok':'')+'">'+st+'</span></article>').join("")+'</div><p class="sub">ชื่อและโลโก้ของโรงพยาบาลหรือองค์กร จะแสดงหลังมีบันทึกข้อตกลง (MOU) หรือหนังสืออนุญาตเท่านั้น</p></section>'
+ +'<section class="card pd-cross"><span class="pd-fig">'+pdImg("app")+'</span><div><h2>มั่นใจได้ทุกมื้อ</h2><p>สูตร Sugar Guard พัฒนาโดยทีมเชฟ ตรวจค่าโภชนาการโดยนักกำหนดอาหาร และใช้เกณฑ์คัดกรองที่อ้างอิงได้</p>'+goBtn("ดูแหล่งอ้างอิง","refs","primary")+goBtn("ดูเมนู Sugar Guard","favorites")+'</div></section>';
+}
+function refsPage(){
+ return '<div class="page-intro"><h1>แหล่งอ้างอิง</h1><p class="sub">ที่มาของเกณฑ์ ค่าโภชนาการ และวิธีตรวจสอบผู้เชี่ยวชาญที่ใช้ในแอปมื้อพอดี</p></div>'
+ +'<p class="notice">ข้อมูลอ้างอิงฉบับเบื้องต้น ใช้เพื่อการนำเสนอโครงการ ควรตรวจฉบับล่าสุดของแต่ละแหล่งก่อนใช้งานจริง เนื้อหาในแอปเป็นความรู้ทั่วไป ไม่ใช่คำแนะนำทางการแพทย์เฉพาะบุคคล</p>'
+ +REFS.map(([h,list],gi)=>'<section class="card ref-sec"><h2><span class="pd-num">'+(gi+1)+'</span> '+h+'</h2><ol class="ref-list">'+list.map(([t,u,link])=>'<li><b>'+t+'</b><span>'+u+'</span>'+(link?'<a href="'+link+'" target="_blank" rel="noopener">'+link.replace("https://","")+' ↗</a>':'')+'</li>').join("")+'</ol></section>').join("")
+ +'<section class="card pd-cross"><span class="pd-fig">'+pdImg("tips")+'</span><div><h2>วิธีอ้างอิงผู้เชี่ยวชาญในแอป</h2><ul class="pd-list"><li>นักกำหนดอาหาร แพทย์ พยาบาล แสดงชื่อจริงและเลขใบอนุญาต พร้อมบอกว่าตรวจสอบได้ที่ใด</li><li>เชฟ อ้างอิงตำแหน่ง ประสบการณ์ และที่ทำงาน</li><li>โรงพยาบาลและองค์กร ใช้ชื่อหรือโลโก้ได้เมื่อมีข้อตกลงเป็นลายลักษณ์อักษร</li><li>ขอความยินยอมก่อนแสดงชื่อ รูป หรือเลขใบอนุญาตทุกครั้ง</li></ul>'+goBtn("ทีมผู้เชี่ยวชาญ","experts","primary")+'</div></section>';
 }
 const CHANNELS=[["LINE Official","@muepordee","แชทสอบถาม สั่งอาหาร แจ้งเตือนนัด","#06C755","L"],["Facebook","มื้อพอดี Mue-PorDee","ข่าวสาร โปรโมชัน ไลฟ์สอนทำอาหาร","#1877F2","f"],["Instagram","@muepordee","ภาพเมนูและน้องพอดี","#D6249F","IG"],["TikTok","@muepordee","คลิปสั้นสูตรคุมน้ำตาล","#111111","TT"],["YouTube","มื้อพอดี Channel","วิดีโอสอนทำเมนู Sugar Guard","#FF0000","▶"],["Threads","@muepordee","พูดคุยกับชุมชนคนรักสุขภาพ","#333333","@"],["โทรศัพท์","02-XXX-XXXX (ตัวอย่าง)","จันทร์–เสาร์ 08:00–18:00 น.","#0A7F84","☎"],["อีเมล","hello@muepordee.example","ติดต่อทั่วไป พันธมิตร องค์กร","#B7791F","✉"],["Shopee / Lazada / TikTok Shop","ร้านน้องพอดี Official","สินค้าแบรนด์มื้อพอดี","#EE4D2D","🛒"],["ที่ตั้งครัว","SUN Fuel Kitchen","ครัวต้นทางของเมนูมื้อพอดี (ระบุที่อยู่ภายหลัง)","#4E8A2E","⌂"]];
 function contactPage(){
@@ -916,9 +947,10 @@ function bigTiles(){
 }
 ICONS.risk='<path class="f" d="M12 3l8 4v5c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V7z"/><path d="M12 3l8 4v5c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V7z"/><path d="M12 8v5M12 16h.01" stroke-width="2.4"/>';
 ICONS.experts='<circle class="f" cx="12" cy="8" r="4"/><circle cx="12" cy="8" r="4"/><path d="M4.5 20c.8-3.6 3.8-5.5 7.5-5.5s6.7 1.9 7.5 5.5M12 14.5v3M10.5 16h3"/>';
+ICONS.refs='<path class="f" d="M6 3h9l3 3v15H6z"/><path d="M6 3h9l3 3v15H6zM9 9h6M9 13h6M9 17h4"/>';
 ICONS.contact='<path class="f" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/>';
-Object.assign(PAGE_COLOR,{admin:"#0D4448",risk:"#8E44AD",experts:"#2E6B8F",contact:"#06A36B"});
-Object.assign(PD_TIP,{risk:["thinking","ตอบตามจริง 6 ข้อ ผลนี้ช่วยบอกว่าควรตรวจน้ำตาลเร็วแค่ไหน"],experts:["app","ทีมนี้คอยดูแลทุกเมนูและคำแนะนำของมื้อพอดีครับ"],contact:["app","ทักมาได้ทุกช่องทาง ทาง LINE ตอบเร็วที่สุดครับ"]});
+Object.assign(PAGE_COLOR,{refs:"#5B6E70",admin:"#0D4448",risk:"#8E44AD",experts:"#2E6B8F",contact:"#06A36B"});
+Object.assign(PD_TIP,{risk:["thinking","ตอบตามจริง 6 ข้อ ผลนี้ช่วยบอกว่าควรตรวจน้ำตาลเร็วแค่ไหน"],experts:["app","ทีมนี้คอยดูแลทุกเมนูและคำแนะนำของมื้อพอดีครับ"],refs:["tips","ทุกตัวเลขในแอปมีที่มา ตรวจสอบต่อได้ครับ"],contact:["app","ทักมาได้ทุกช่องทาง ทาง LINE ตอบเร็วที่สุดครับ"]});
 
 /* ---------- login gate after intro + per-user stats ---------- */
 function doLogout(){write(sessKey,null);try{sessionStorage.setItem("mp-flash","ออกจากระบบแล้ว แล้วพบกันใหม่นะครับ");sessionStorage.setItem("mp-gate","1");}catch{}ignoreHash="#home";location.hash="#home";location.reload();}
@@ -1108,7 +1140,7 @@ function adminCsv(){
  const show=e=>{const g=e.target.closest?.(".dv-hit");if(!g){tip.hidden=true;document.querySelectorAll(".dv-hit.on").forEach(x=>x.classList.remove("on"));return;}document.querySelectorAll(".dv-hit.on").forEach(x=>x!==g&&x.classList.remove("on"));g.classList.add("on");tip.innerHTML=g.dataset.tip;tip.hidden=false;const x=Math.min(innerWidth-tip.offsetWidth-8,Math.max(8,e.clientX+14)),y=Math.max(8,e.clientY-tip.offsetHeight-12);tip.style.left=x+"px";tip.style.top=y+"px";};
  document.addEventListener("pointermove",show);document.addEventListener("pointerdown",show);})();
 buildNav();
-const pages={energy:energyPage,glucose:glucosePage,home:storyHome,profile:memberPage,member:memberPage,checkout:checkoutPage,delivery,bowl,favorites,recipe,log,history,results:resultsPage,chat,report,family,future,settings,bmi:bmiPage,about:aboutPage,shop:shopPage,risk:riskPage,experts:expertsPage,contact:contactPage,login:loginGate,admin:adminPage};
+const pages={energy:energyPage,glucose:glucosePage,home:storyHome,profile:memberPage,member:memberPage,checkout:checkoutPage,delivery,bowl,favorites,recipe,log,history,results:resultsPage,chat,report,family,future,settings,bmi:bmiPage,about:aboutPage,shop:shopPage,risk:riskPage,experts:expertsPage,contact:contactPage,login:loginGate,admin:adminPage,refs:refsPage};
 function render(){
  const active=["recipe","log"].includes(page)?"favorites":page==="profile"||page==="checkout"?"member":page;
  document.querySelectorAll("nav button").forEach(b=>{if(b.dataset.page===active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
