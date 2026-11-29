@@ -995,3 +995,4 @@ body.gate-on main{padding-top:24px}
 .ref-list{margin:8px 0 0;padding-left:22px;display:grid;gap:12px}
 .ref-list li{display:grid;gap:2px}.ref-list b{font-size:16.5px;color:#0D4448}.ref-list span{font-size:15.5px;color:#3B5355}
 .ref-list a{color:#0A7F84;font-weight:600;font-size:15px;width:max-content;max-width:100%;overflow-wrap:anywhere}
+.ref-list li{min-width:0}.ref-list a{width:auto;word-break:break-all}.ref-list b,.ref-list span{overflow-wrap:anywhere}
