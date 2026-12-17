@@ -996,3 +996,23 @@ body.gate-on main{padding-top:24px}
 .ref-list li{display:grid;gap:2px}.ref-list b{font-size:16.5px;color:#0D4448}.ref-list span{font-size:15.5px;color:#3B5355}
 .ref-list a{color:#0A7F84;font-weight:600;font-size:15px;width:max-content;max-width:100%;overflow-wrap:anywhere}
 .ref-list li{min-width:0}.ref-list a{width:auto;word-break:break-all}.ref-list b,.ref-list span{overflow-wrap:anywhere}
+/* ---- BA4209 alignment: carb colour tags, loyalty, vision, packaging ---- */
+.carb-tag{display:inline-block;font-size:.9rem;font-weight:700;padding:.15rem .6rem;border-radius:999px;margin:.2rem .3rem .3rem 0;border:1px solid transparent}
+.carb-tag.g{background:#e3f5e6;color:#1f6b33;border-color:#9fd3aa}
+.carb-tag.y{background:#fff4cc;color:#7a5a00;border-color:#f0d36b}
+.carb-tag.o{background:#ffe5d4;color:#9a3d06;border-color:#f5b088}
+.carb-legend{display:flex;flex-wrap:wrap;gap:.3rem;margin:.6rem 0 1rem}
+.loyal{border-top:6px solid var(--c)}
+.loyal-head{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:flex-start}
+.loyal-head h2{margin:.1rem 0;color:var(--c)}
+.loyal-tiers{list-style:none;padding:0;margin:1rem 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.loyal-tiers li{border:1px solid #e5e1d8;border-radius:12px;padding:.6rem;display:flex;flex-direction:column;gap:.15rem;background:#fff}
+.loyal-tiers li.on{border-color:var(--c);box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 30%,transparent)}
+.loyal-tiers small{color:#6b6b6b}
+.loyal-b{display:flex;flex-wrap:wrap;gap:.6rem;align-items:flex-end}
+.loyal-b .field{flex:1 1 220px;margin:0}
+.promo-row{display:grid;gap:.5rem;margin-top:1rem}
+.pd-vision h2{font-size:1.35rem}
+.pd-vision h3{margin-top:1rem}
+.pd-pack .pd-seg article h3{font-size:1.05rem}
+@media (max-width:560px){.loyal-tiers{grid-template-columns:minmax(0,1fr)}}
