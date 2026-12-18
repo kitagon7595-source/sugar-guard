@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="640" height="400"><rect width="320" height="200" rx="0" fill="#F6F1E6"/><ellipse cx="160" cy="176" rx="120" ry="12" fill="#E7DFCC"/>
+<path d="M96 50 L208 50 L216 172 L88 172 Z" fill="#8FB89B"/><rect x="96" y="44" width="112" height="14" rx="3" fill="#6E9C7E"/>
+<rect x="110" y="78" width="84" height="44" rx="10" fill="#FFFFFF"/>
+<text x="152" y="98" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#2E5E43">LOW SUGAR</text>
+<text x="152" y="113" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#4F7F62">nuts &amp; grains</text>
+<g fill="#C68A4A"><ellipse cx="236" cy="156" rx="12" ry="8"/><ellipse cx="256" cy="148" rx="10" ry="7"/><ellipse cx="250" cy="166" rx="11" ry="7"/></g>
+<g fill="#E1B77E"><circle cx="70" cy="160" r="7"/><circle cx="56" cy="152" r="6"/></g></svg>

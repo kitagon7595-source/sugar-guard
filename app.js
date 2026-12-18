@@ -808,15 +808,17 @@ const SHOP=[
  {id:"progmonth",cat:"program",name:"โปรแกรมรายเดือนแบบ Frozen (20 มื้อ)",desc:"ส่งรถห้องเย็นตามหัวเมืองใหญ่ อุ่นในไมโครเวฟ 3 นาที",price:3190,img:"images/report/tray-frozen.webp",tag:"Frozen"},
  {id:"toy",cat:"merch",name:"Art Toy น้องพอดี Blind Box (สุ่ม 1 กล่อง)",desc:"คอลเลกชันพิเศษ Series 1 Healthy & Happy Meals สุ่ม 1 ใน 6 แบบ",price:390,img:"images/report/blindbox.webp",tag:"พรีออเดอร์"},
  {id:"toyset",cat:"merch",name:"Art Toy น้องพอดี ยกเซ็ต (6 กล่อง)",desc:"ครบทุกแบบในกล่องสะสม Series 1",price:2190,img:"images/report/blindbox.webp",tag:"Limited"},
- {id:"apron",cat:"merch",name:"ผ้ากันเปื้อน Sugar Guard",desc:"ผ้ากันเปื้อนสีเขียวแบบเดียวกับน้องพอดี สำหรับคนรักครัว",price:290,img:PD+"tips.webp",cut:1},
- {id:"tote",cat:"merch",name:"กระเป๋าผ้าน้องพอดี",desc:"ใส่กล่องข้าวและผักไปทำงาน ลายน้องพอดีเสิร์ฟอาหาร",price:250,img:PD+"serving.webp",cut:1},
- {id:"lunch",cat:"merch",name:"กล่องข้าวแบ่งช่อง 2:1:1",desc:"กล่องข้าวแบ่งผักครึ่งกล่อง ข้าวและโปรตีนอย่างละส่วน ช่วยกะปริมาณง่าย",price:350,img:PD+"tips.webp",cut:1},
- {id:"bottle",cat:"merch",name:"ขวดน้ำน้องพอดี 750 มล.",desc:"มีขีดบอกปริมาณ ชวนดื่มน้ำเปล่าระหว่างวัน",price:290,img:PD+"water.webp",cut:1},
+ {id:"tshirt",cat:"merch",name:"เสื้อยืดออกกำลังกายน้องพอดี",desc:"ผ้าระบายอากาศ สีเขียวเซจ ปักโลโก้มื้อพอดีที่อก",price:390,img:"images/report/tshirt.webp"},
+ {id:"cap",cat:"merch",name:"หมวกแก๊ปน้องพอดี",desc:"หมวกสีเขียวเข้ม ปักหน้าน้องพอดีและโลโก้มื้อพอดี",price:290,img:"images/report/cap.webp"},
+ {id:"jacket",cat:"merch",name:"แจ็กเก็ตวิ่งน้องพอดี",desc:"แจ็กเก็ตกันลมสีเขียวทูโทน ซิปส้ม ติดแพตช์โลโก้มื้อพอดี",price:990,img:"images/report/jacket.webp"},
+ {id:"lunch",cat:"merch",name:"กล่องแบ่งช่อง 2:1:1 (ชุด 10 ใบ)",desc:"กล่องชานอ้อยแบบเดียวกับกล่องเดลิเวอรี แบ่งผักครึ่งกล่อง ข้าวและโปรตีนอย่างละส่วน เข้าไมโครเวฟได้ ย่อยสลายได้",price:350,img:"images/report/box-delivery.webp"},
+ {id:"bottle",cat:"merch",name:"ขวดน้ำน้องพอดี 750 มล.",desc:"ขวดสีครีมฝาเขียว ลายน้องพอดี ชวนดื่มน้ำเปล่าระหว่างวัน",price:290,img:"images/report/bottle.webp"},
  {id:"sgfrz5",cat:"frozen",name:"Sugar Guard Frozen ชุด 5 มื้อ",desc:"เมนู Sugar Guard แช่แข็งจากครัว SUN Fuel อุ่น 3 นาที คาร์บไม่เกิน 45 ก./กล่อง",price:790,img:"images/report/tray-frozen.webp"},
  {id:"sgfrz10",cat:"frozen",name:"Sugar Guard Frozen ชุด 10 มื้อ",desc:"คละ 10 เมนูไทยรสอ่อน สำหรับ 1 สัปดาห์ทำงาน",price:1490,img:"images/report/tray-frozen.webp"}
 ];
 const SHOP_CAT=[["all","ทั้งหมด"],["program","โปรแกรมอาหาร 2:1:1"],["snack","ขนมทานเล่น"],["frozen","Sugar Guard Frozen"],["merch","ของที่ระลึกน้องพอดี"]];
 const affLinks=q=>{const e=encodeURIComponent(q);return [["Shopee","https://shopee.co.th/search?keyword="+e,"#EE4D2D"],["Lazada","https://www.lazada.co.th/catalog/?q="+e,"#0F146D"],["TikTok Shop","https://www.tiktok.com/search?q="+e,"#111"]];};
+const AFF_IMG=["glucose","bp","scale","tape","sweet","snack","salt","shoe"];
 const AFF=[
  {n:"เครื่องวัดน้ำตาลปลายนิ้ว",q:"เครื่องวัดน้ำตาลในเลือด",ic:"glucose",pose:"sugar-ok",lead:"รู้ค่าน้ำตาลจริงของตัวเอง ช่วยดูว่ามื้อไหนทำให้น้ำตาลขึ้น",
   what:"วัดระดับน้ำตาลในเลือด ณ ขณะนั้น จากเลือดหยดเล็ก ๆ ที่ปลายนิ้ว หน่วยเป็น mg/dL",
@@ -860,7 +862,7 @@ const AFF=[
   pick:["หัวกว้าง มีที่ว่างนิ้วเท้า","ปรับสายรัดได้ น้ำหนักเบา"]}
 ];
 function affCard(a){
- return '<article class="card aff-card"><div class="aff-top"><span class="feat-ico" style="--c:'+(PAGE_COLOR[a.ic]||"#0A7F84")+'">'+ico(a.ic)+'</span><div><h3>'+a.n+'</h3><p class="aff-lead">'+a.lead+'</p></div></div>'
+ return '<article class="card aff-card">'+(AFF_IMG[AFF.indexOf(a)]?'<img class="aff-img" src="images/aff/'+AFF_IMG[AFF.indexOf(a)]+'.svg" alt="ภาพประกอบ'+a.n+'" loading="lazy" width="320" height="200">':'')+'<div class="aff-top"><span class="feat-ico" style="--c:'+(PAGE_COLOR[a.ic]||"#0A7F84")+'">'+ico(a.ic)+'</span><div><h3>'+a.n+'</h3><p class="aff-lead">'+a.lead+'</p></div></div>'
  +'<p class="aff-what"><b>ใช้ทำอะไร</b> '+a.what+'</p>'
  +(a.nums.length?'<dl class="aff-nums">'+a.nums.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join("")+'</dl>':'')
  +'<details class="aff-more"><summary>วิธีใช้ให้แม่นยำ และเลือกซื้ออย่างไร</summary><h4>วิธีใช้</h4><ol>'+a.how.map(x=>'<li>'+x+'</li>').join("")+'</ol><h4>เลือกซื้ออย่างไร</h4><ul>'+a.pick.map(x=>'<li>'+x+'</li>').join("")+'</ul></details>'

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="640" height="400"><rect width="320" height="200" rx="0" fill="#F6F1E6"/><ellipse cx="160" cy="176" rx="120" ry="12" fill="#E7DFCC"/>
+<rect x="104" y="72" width="64" height="104" rx="14" fill="#5B3A29"/><rect x="118" y="44" width="36" height="32" rx="6" fill="#E74C3C"/>
+<rect x="110" y="104" width="52" height="44" rx="6" fill="#FFF7EC"/>
+<text x="136" y="121" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#B03A2E">LOW</text>
+<text x="136" y="134" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="700" fill="#B03A2E">SODIUM</text>
+<text x="136" y="145" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#5B3A29">-40%</text>
+<rect x="196" y="104" width="44" height="72" rx="10" fill="#FFFFFF" stroke="#D8CFBC" stroke-width="2"/><rect x="200" y="92" width="36" height="16" rx="6" fill="#7B8794"/>
+<g fill="#7B8794"><circle cx="210" cy="99" r="2"/><circle cx="218" cy="99" r="2"/><circle cx="226" cy="99" r="2"/></g>
+<text x="218" y="146" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="700" fill="#5A6470">Na ↓</text></svg>

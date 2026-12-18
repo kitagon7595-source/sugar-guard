@@ -1057,3 +1057,4 @@ body.gate-on main{padding-top:24px}
 .org-adv{margin-bottom:.8rem}.org-adv span{display:inline-block;border:2px dashed #8E44AD;color:#6c3483;border-radius:12px;padding:.5rem .9rem;font-weight:600}
 .risk-plan{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:.8rem}
 .risk-plan h3{display:flex;align-items:center;gap:.5rem;margin-top:0}
+.aff-img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:14px;margin:0 0 12px;background:#F6F1E6}

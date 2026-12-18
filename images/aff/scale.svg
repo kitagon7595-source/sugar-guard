@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="640" height="400"><rect width="320" height="200" rx="0" fill="#F6F1E6"/><ellipse cx="160" cy="176" rx="120" ry="12" fill="#E7DFCC"/>
+<path d="M70 150 L250 150 L232 176 L88 176 Z" fill="#CFC6B2"/>
+<rect x="70" y="58" width="180" height="96" rx="18" fill="#FFFFFF" stroke="#D8CFBC" stroke-width="2" transform="skewX(-8) translate(18 0)"/>
+<rect x="132" y="74" width="66" height="28" rx="6" fill="#1F3D33"/>
+<text x="165" y="94" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#7CE3B5">62.4</text>
+<circle cx="110" cy="132" r="9" fill="#E3E0D8"/><circle cx="214" cy="132" r="9" fill="#E3E0D8"/>
+<text x="165" y="126" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#8A8170">kg · BIA</text></svg>

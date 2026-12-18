@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="640" height="400"><rect width="320" height="200" rx="0" fill="#F6F1E6"/><ellipse cx="160" cy="176" rx="120" ry="12" fill="#E7DFCC"/>
+<circle cx="120" cy="104" r="50" fill="#F2A600"/><circle cx="120" cy="104" r="34" fill="#FFD36B"/><circle cx="120" cy="104" r="10" fill="#B7791F"/>
+<path d="M150 140 C190 150 230 120 268 132 L272 150 C232 140 196 170 152 158 Z" fill="#FFF7DF" stroke="#D9B65A"/>
+<g stroke="#8A6A12" stroke-width="2">
+<line x1="168" y1="148" x2="167" y2="155"/><line x1="182" y1="148" x2="182" y2="157"/><line x1="196" y1="146" x2="197" y2="153"/>
+<line x1="210" y1="141" x2="212" y2="150"/><line x1="224" y1="137" x2="226" y2="144"/><line x1="238" y1="134" x2="240" y2="143"/><line x1="252" y1="133" x2="254" y2="140"/></g>
+<text x="120" y="109" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#7A5A00">cm</text></svg>
