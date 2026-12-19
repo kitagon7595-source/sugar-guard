@@ -1069,3 +1069,23 @@ body.gate-on main{padding-top:24px}
 .aff-photo[data-aff-photo="snack"]{background-position:33.333333333333336% 100%}
 .aff-photo[data-aff-photo="salt"]{background-position:66.66666666666667% 100%}
 .aff-photo[data-aff-photo="shoe"]{background-position:100% 100%}
+
+/* High-detail catalog photographs: preserve product framing and stable layout. */
+.catalog-shot{display:block;width:100%;aspect-ratio:1;background-color:#f3eee4;background-repeat:no-repeat;border-radius:15px;overflow:hidden}
+.menu-card .catalog-shot{border-radius:0}
+.shop-card .ph-wrap{background:#f3eee4}
+.shop-card .ph-wrap .food-photo{aspect-ratio:1;object-fit:contain;padding:0;border-radius:0}
+.prod-tile .catalog-shot{border-radius:0}
+.aff-card .aff-photo{aspect-ratio:1;image-rendering:auto}
+.menu-card,.shop-card,.aff-card{min-width:0}
+.menu-card .menu-body{display:flex;flex-direction:column;flex:1}
+.menu-card .menu-body button:last-of-type{margin-top:auto}
+.aff-buy a{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+#aff-products{scroll-margin-top:100px}
+.pd-hero-btn{isolation:isolate}
+.pd-heart-float{position:absolute;z-index:3;pointer-events:none;left:69%;bottom:24%;color:#f36c7a;font-size:clamp(25px,5vw,45px);opacity:0;line-height:1;text-shadow:0 2px 5px #fff9}
+.pd-hero:has(.pd-heart-pop) .pd-heart-float{animation:pdHeartFloat 1.4s ease-out both}
+@keyframes pdHeartFloat{0%{opacity:0;transform:translateY(10px) scale(.4) rotate(-12deg)}20%{opacity:1;transform:translateY(-12px) scale(1.14) rotate(-7deg)}70%{opacity:1;transform:translateY(-42px) scale(.95) rotate(6deg)}100%{opacity:0;transform:translateY(-65px) scale(.8) rotate(12deg)}}
+.pd-hero-btn:focus-visible{outline:3px solid #0A7F84;outline-offset:3px;border-radius:22px}
+@media(prefers-reduced-motion:reduce){.pd-heart-float{animation:none!important;opacity:0}}
+@media(max-width:520px){.menu-card .menu-body button{min-height:46px}.pd-hero-say{max-width:145px;font-size:13px}.aff-buy{display:flex;flex-wrap:wrap;gap:8px}.aff-buy span{width:100%}}
